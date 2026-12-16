@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Foco">
-<link rel="manifest" id="manifestLink">
-<link rel="apple-touch-icon" id="appleIcon">
-<link rel="icon" id="favIcon">
+<link rel="manifest" id="manifestLink" href="manifest.json">
+<link rel="apple-touch-icon" id="appleIcon" href="icone-180.png">
+<link rel="icon" id="favIcon" type="image/png" href="icone-192.png">
 
 <style>
 /* =========================================================
@@ -2542,6 +2542,474 @@ html:not([data-skin="zen"]):not([data-skin="bolha"]):not([data-skin="paisagem"])
 .ag-top .icon-btn:not(.ag-opt){flex:none}
 [data-skin="candy"] .ag-day b{font-size:1.2rem}
 
+/* ===== v31 · alças de ordem, salvar passo, tags, compromisso, feriados ===== */
+.drag-h{flex:none;display:grid;place-items:center;width:34px;height:36px;margin:0 -6px 0 -4px;border:0;border-radius:10px;background:none;color:var(--muted);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.drag-h:active{cursor:grabbing;color:var(--accent)}
+.sorting-list{-webkit-user-select:none;user-select:none}
+li.sorting{position:relative;z-index:5;background:var(--surface);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.18);transform:scale(1.02);transition:transform .12s}
+.steps li.sorting{padding-left:6px;padding-right:6px}
+.step-save{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-right:-8px;border:0;border-radius:10px;background:none;color:var(--muted)}
+.steps li:has(.step-ed:focus) .step-save{color:#fff;background:var(--accent)}
+.steps .step-save + .x{margin-left:-4px}
+/* etapa: alça logo abaixo do número, ao lado do card */
+.stg>.stg-drag{position:absolute;left:4px;top:50px;width:32px;height:32px;margin:0;background:var(--surface);box-shadow:var(--shadow);border-radius:50%;z-index:2}
+.stg>.stg-drag svg{width:17px;height:17px}
+.stg.sorting{transform:none;box-shadow:none;background:none}
+.stg.sorting .stg-card{box-shadow:0 14px 34px rgba(0,0,0,.22);transform:scale(1.02)}
+
+/* tags lado a lado */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag-row .cat-pill{margin:0;max-width:100%;border:0;font:inherit;font-size:.78rem;font-weight:800;text-align:left;line-height:1.25;cursor:pointer}
+.tag-row span.cat-pill{cursor:default}
+.tag-row .tag-ap{background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+
+/* compromisso */
+.kind-seg:has(input[value=compromisso]) label{min-width:0}
+.only-appt{display:none}
+form[data-form=saveTask]:has([name=kind][value=compromisso]:checked) .only-appt,form[data-form=saveTask].is-appt .only-appt{display:block}
+form[data-form=saveTask]:has([name=kind][value=compromisso]:checked) .only-task,form[data-form=saveTask].is-appt .only-task,
+form[data-form=saveTask]:has([name=kind][value=compromisso]:checked) .only-proj{display:none}
+.ap-fields{margin-top:12px}
+.ap-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ap-row .fld{min-width:0}
+.ap-fields input[type=time]{width:100%;-webkit-appearance:none;appearance:none}
+.ap-on{margin:0 0 12px}
+.ap-url{display:none}
+.ap-fields:has([name=apOnline]:checked) .ap-url{display:block}
+.ap-join{display:flex;justify-content:center;width:100%;margin:10px 0 4px;text-decoration:none}
+.ap-join-pill{text-decoration:none;display:inline-flex}
+
+/* feriados */
+:root{--hol:#E0475B}
+.hol-banner{display:flex;align-items:center;gap:8px;margin:10px 0 4px;padding:10px 14px;border-radius:16px;font-size:.9rem;
+  background:color-mix(in srgb,var(--hol) 14%,var(--surface));color:var(--text);border:1px solid color-mix(in srgb,var(--hol) 35%,transparent)}
+.hol-banner b{color:var(--hol)}
+.hol-banner.opt{background:color-mix(in srgb,var(--hol) 7%,var(--surface));border-style:dashed}
+.wk-d.hol .n{color:var(--hol)}
+.wk-d.hol.sel .n,.wk-d.hol.today .n{color:inherit}
+.wk-d.hol::after{content:"";position:absolute;top:4px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--hol)}
+.wk-d{position:relative}
+.mcell.hol .mnum{color:var(--hol);font-weight:900}
+.mcell.hol.today .mnum{color:#fff}
+.mev.hol{background:color-mix(in srgb,var(--hol) 18%,var(--surface));color:var(--hol);font-weight:800}
+.mev.hol.opt{background:transparent;border:1px dashed color-mix(in srgb,var(--hol) 55%,transparent)}
+.mlegend .lg-hol{background:var(--hol)}
+
+/* ===== v32 · diagramação: quebras de linha, respiro nas bordas, ritmo entre linhas ===== */
+/* quebras mais equilibradas (sem palavra sozinha na última linha) */
+h1,h2,h3,.ev-title,.stg-t,.sj-b b,.pj-card b,.sc>b,.hero-h{text-wrap:balance}
+p,.hint,.meta,.muted.small,small{text-wrap:pretty}
+.nw{white-space:nowrap}
+
+/* Agenda · mês: nome do evento numa linha só, com reticências (antes quebrava com hífen: "Revi-sar") */
+.mev{display:block;-webkit-line-clamp:unset;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;hyphens:manual;overflow-wrap:normal;word-break:normal;padding:2px 5px;line-height:1.35}
+
+/* Agenda · grade: bloco curto mostra título e horário na mesma linha (antes o horário saía cortado) */
+.gblock.short{display:flex;align-items:center;gap:8px;padding-top:0;padding-bottom:0}
+.gblock.short .b-title{flex:1;min-width:0}
+.gblock.short .b-time{flex:none;white-space:nowrap;font-size:.72rem}
+.gblock.tiny .b-time{display:none}
+
+/* cartão de nível: o texto usa a largura toda; o enfeite fica pequeno no canto */
+[data-theme] .lvl{padding-right:20px}
+[data-theme] .lvl::after{width:42px;height:42px;right:12px;top:12px}
+.lvl .muted.small:first-child{padding-right:44px}
+.lvl h2{line-height:1.15}
+.lvl .bar{margin:8px 0 6px}
+
+/* botões de "ver mais" numa linha só (antes "Refazer passos" quebrava dentro da pílula) */
+.more-grid .btn{white-space:nowrap;padding-left:10px;padding-right:10px;font-size:.9rem;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pic-row .btn,label.btn.small{white-space:nowrap}
+
+/* atalho de Aulas: aviso de prova numa linha só */
+.sc .sc-ex{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:.76rem;padding:4px 10px}
+
+/* etiqueta de meta longa: cantos menos redondos quando quebra */
+.goal-tag{max-width:100%;text-align:left;line-height:1.25;border-radius:14px}
+.goal-tag:not(:has(br)){padding-top:6px;padding-bottom:6px}
+
+/* matéria: ícone alinhado com o título; horários não quebram no meio */
+.sj-top{align-items:flex-start}
+.sj-ico{margin-top:2px}
+.sj-b small{line-height:1.35}
+.sj-abs{margin-top:10px}
+
+/* cartões de tarefa: menos espaço entre a linha de botões e o título */
+.ev-top{margin-bottom:4px}
+.tl-row .go-pill{margin-top:8px}
+/* cartão de nível: ícone um pouco menor para o texto caber em menos linhas */
+[data-theme] .lvl-ico{width:62px;height:62px;border-radius:20px;font-size:2.1rem}
+[data-theme] .lvl{gap:14px}
+[data-theme] .lvl::after{width:34px;height:34px;right:10px;top:10px}
+[data-theme] .lvl .muted.small:first-child{padding-right:32px}
+/* atalho de Aulas: o aviso de prova pode passar por baixo do ícone do canto */
+html .sc.sc-fac>small.sc-ex{padding-right:10px!important}
+/* nome da matéria nunca quebra no meio da palavra: diminui a letra quando o nome é comprido */
+.sj-hero-b{min-width:0}
+.sj-hero-b h2{overflow-wrap:normal;word-break:normal;font-size:clamp(1.05rem,5.2vw,1.3rem)}
+[data-skin="turma"] .sj-hero-b h2,[data-skin="candy"] .sj-hero-b h2,[data-skin="natal"] .sj-hero-b h2{font-size:clamp(.98rem,4.6vw,1.2rem)}
+/* bandeja da grade com caixa (Turminha, Paisagem): texto não encosta na borda */
+[data-skin="turma"] .tray,[data-skin="paisagem"] .tray{padding:12px 14px}
+/* bandeja da grade: nome em cima, tempo embaixo (antes aparecia só "min") */
+.chip-task{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.2;padding-top:8px;padding-bottom:8px}
+.chip-task .ct-t{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-task small{margin:0;white-space:nowrap}
+[data-skin="natal"] .tray,[data-skin="candy"] .tray{padding:12px 14px}
+/* enfeite do cartão de nível vira um adesivo no canto do ícone, sem roubar espaço do texto */
+[data-theme] .lvl{padding-right:20px}
+[data-theme] .lvl::after{left:66px;right:auto;top:10px;width:30px;height:30px}
+[data-theme] .lvl .muted.small:first-child{padding-right:0}
+/* atalho de Aulas: só o título desvia do ícone; o resto do texto usa a largura toda */
+html .sc.sc-fac>small{padding-right:0!important}
+html .sc.sc-fac>small.sc-ex{font-size:.7rem;padding:4px 8px!important;letter-spacing:-.01em}
+
+/* ===== v33 · compromisso: textos do modo compromisso, mais de um dia ===== */
+.ap-in{display:none}
+form[data-form=saveTask]:has([name=kind][value=compromisso]:checked) .ap-in,form[data-form=saveTask].is-appt .ap-in{display:inline}
+form[data-form=saveTask]:has([name=kind][value=compromisso]:checked) .not-appt,form[data-form=saveTask].is-appt .not-appt{display:none}
+form[data-form=saveTask]:has([name=kind][value=compromisso]:checked) .fac-only,form[data-form=saveTask].is-appt .fac-only,
+form[data-form=saveTask].is-appt .only-task{display:none!important}
+.ap-multi{margin:0 0 12px}
+.ap-dates{grid-template-columns:1fr}
+.ap-d2,.ap-many{display:none}
+.ap-fields:has([name=apMulti]:checked) .ap-dates{grid-template-columns:1fr 1fr}
+.ap-fields:has([name=apMulti]:checked) .ap-d2{display:block}
+.ap-fields:has([name=apMulti]:checked) span.ap-many{display:inline}
+.ap-fields:has([name=apMulti]:checked) p.ap-many{display:block}
+.ap-fields:has([name=apMulti]:checked) .ap-one{display:none}
+.ap-fields input[type=date]{width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.gblock .b-title small{font-weight:700;opacity:.75}
+/* grade: compromisso de vários dias fica atrás, claro e listrado; as outras tarefas aparecem por cima */
+.gblock.ap-multi{z-index:1;right:auto;width:calc(38% - 6px);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--cat) 16%,var(--surface)) 0 10px,color-mix(in srgb,var(--cat) 8%,var(--surface)) 10px 20px);box-shadow:inset 4px 0 0 var(--cat)}
+.gblock.ap-multi .b-title{white-space:normal;line-height:1.2}
+
+/* ===== v34 · calendários com rolagem contínua (Agenda › Mês e Ciclo) ===== */
+.mscroll-wrap{margin:10px -18px 0}
+.mscroll-wrap .mhead{padding:0 0 6px}
+.mscroll{position:relative;height:clamp(340px,calc(100dvh - 330px),660px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);touch-action:pan-y}
+.mgrid.ciclo .mscroll{height:clamp(320px,calc(100dvh - 400px),560px)}
+.mlabel{padding:14px 14px 8px;font-weight:900;font-size:.95rem;letter-spacing:-.01em}
+.mlabel span{font-weight:600;color:var(--muted)}
+.mmonth:first-child .mlabel{padding-top:10px}
+.mscroll .mbody{border-radius:0;box-shadow:none;border-left:0;border-right:0}
+.mscroll .mcell{min-height:96px}
+.mcell.blank{background:transparent;pointer-events:none}
+.mscroll .mbody .mcell:nth-last-child(-n+7){border-bottom:1px solid var(--line)}
+/* estilos com moldura: a faixa fica com um respiro nas laterais */
+html[data-skin="paisagem"] .mscroll-wrap,html[data-skin="turma"] .mscroll-wrap,html[data-skin="natal"] .mscroll-wrap,html[data-skin="brutal"] .mscroll-wrap,html[data-skin="candy"] .mscroll-wrap{margin-left:-8px;margin-right:-8px}
+html[data-skin="paisagem"] .mscroll .mbody,html[data-skin="turma"] .mscroll .mbody,html[data-skin="natal"] .mscroll .mbody,html[data-skin="brutal"] .mscroll .mbody,html[data-skin="candy"] .mscroll .mbody{border-radius:16px}
+html[data-skin="paisagem"] .mscroll,html[data-skin="turma"] .mscroll,html[data-skin="natal"] .mscroll,html[data-skin="brutal"] .mscroll,html[data-skin="candy"] .mscroll{border:0;padding:0 2px 8px}
+
+/* ---- Ciclo: calendário no estilo do exemplo ---- */
+html[data-theme] .mgrid.ciclo .mcell{min-height:66px;padding:8px 2px 6px;position:relative;align-items:center;justify-content:flex-start;gap:4px;text-align:center}
+html[data-theme] .mgrid.ciclo .mnum{font-size:1.08rem;font-weight:800;width:auto;height:auto;margin:0;background:none!important;outline:0!important;border:0!important;transform:none!important;color:var(--text);border-radius:0;box-shadow:none!important}
+.mgrid.ciclo .cyn{position:absolute;top:5px;right:5px;font-size:.6rem;font-weight:700;color:var(--muted);line-height:1}
+.mgrid.ciclo .mcell.cy-p{background:var(--cy)!important}
+html[data-theme] .mgrid.ciclo .mcell.cy-p .mnum,.mgrid.ciclo .mcell.cy-p .cyn{color:#fff!important}
+html[data-theme] .mgrid.ciclo .mcell.cy-pp .mnum{color:var(--cy)!important}
+.mgrid.ciclo .mcell.cy-pp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--cy)}
+.cy-dot{width:8px;height:8px;border-radius:50%;background:var(--cy);flex:none}
+.cy-dot.ov{width:10px;height:10px;background:#8B5CF6;box-shadow:0 0 0 3px color-mix(in srgb,#8B5CF6 22%,transparent)}
+.cy-note{position:absolute;left:5px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.7}
+.mgrid.ciclo .mcell.cy-p .cy-note{background:#fff}
+.mgrid.ciclo .mcell.today:not(.cy-p){background:color-mix(in srgb,var(--accent) 85%,#000 0%)!important}
+html[data-theme] .mgrid.ciclo .mcell.today:not(.cy-p) .mnum,.mgrid.ciclo .mcell.today:not(.cy-p) .cyn{color:#fff!important}
+.mgrid.ciclo .mcell.today .cy-dot{box-shadow:0 0 0 2px #fff}
+.mgrid.ciclo .mcell.today.cy-p{box-shadow:inset 0 0 0 3px #fff}
+.mgrid.ciclo .mcell.sel{box-shadow:inset 0 0 0 3px var(--text)!important;z-index:1}
+.mgrid.ciclo .mcell.today.sel:not(.cy-p){box-shadow:inset 0 0 0 3px var(--text),inset 0 0 0 5px #fff!important}
+/* modo editar: bolinhas para marcar */
+.cy-chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--cy);display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:900;color:var(--cy);background:var(--surface);flex:none}
+.cy-chk.on{background:#fff;border-color:#fff}
+.mgrid.ciclo .mcell.fut{opacity:.35}
+.mgrid.ciclo .mcell.editing{cursor:pointer}
+/* legenda */
+.cy-legend .lg-cyp{outline:0!important;background:linear-gradient(transparent 62%,var(--cy) 62%)!important;border-radius:2px!important}
+.cy-legend .lg-f{background:var(--cy)!important;width:8px!important;height:8px!important}
+.lg-ov{background:#8B5CF6;border-radius:50%!important;width:10px!important}
+.cy-legend .lg-cy{border-radius:3px!important}
+/* topo do calendário do ciclo */
+.cy-top{margin-top:18px}
+/* painel do dia */
+.cy-panel{margin-top:14px}
+.cy-dn{font-size:.8rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.cy-st{margin:6px 0 0;font-weight:700}
+.cy-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cy-tags span{font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:99px;background:color-mix(in srgb,var(--cy) 12%,var(--surface))}
+.cy-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cy-acts .btn{white-space:nowrap;padding-left:8px;padding-right:8px;font-size:.92rem}
+.cy-ed{color:var(--cy)!important}
+.cy-quick{margin-top:10px;display:block}
+.cy-panel.editing{border:2px solid var(--cy)}
+/* folha Registrar dia */
+.cy-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.cy-strip button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:14px;color:var(--text)}
+.cy-strip small{font-size:.62rem;font-weight:800;color:var(--muted);text-transform:uppercase}
+.cy-strip b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.95rem}
+.cy-strip button.per b{background:var(--cy);color:#fff}
+.cy-strip button.on b{box-shadow:0 0 0 2px var(--text)}
+.cy-strip button.td small{color:var(--accent)}
+.cy-strip button:disabled{opacity:.3}
+.cy-sec{margin-top:16px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--cy) 6%,var(--surface2,var(--surface)))}
+.cy-sec h3{margin:0 0 10px;font-size:.95rem}
+.cy-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cy-chip{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:99px;padding:5px 12px 5px 5px;font:inherit;font-size:.86rem;font-weight:700;background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.cy-chip i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--cy) 16%,var(--surface));font-size:.95rem}
+.cy-chip.on{background:var(--cy);color:#fff;box-shadow:none}
+.cy-chip.on i{background:rgba(255,255,255,.9)}
+/* altura fixa das linhas do ciclo (no modo editar a bolinha não empurra o calendário) */
+html[data-theme] .mgrid.ciclo .mcell{height:66px;min-height:66px}
+.cy-chk{position:absolute;left:50%;bottom:6px;transform:translateX(-50%)}
+html[data-theme] .mgrid.ciclo .mcell.editing .mnum{margin-top:-2px}
+/* botões do painel do ciclo nunca cortam o texto */
+.cy-acts .btn{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.88rem}
+html:is([data-skin="brutal"],[data-skin="natal"],[data-skin="candy"],[data-skin="paisagem"],[data-skin="turma"]) .cy-acts{grid-template-columns:1fr}
+html:is([data-skin="brutal"],[data-skin="natal"],[data-skin="candy"],[data-skin="paisagem"],[data-skin="turma"]) .cy-acts .btn{font-size:.9rem}
+/* os dois botões do painel do ciclo, um embaixo do outro (lado a lado cortava "Editar menstruação") */
+html[data-theme] .cy-acts{grid-template-columns:1fr;gap:8px}
+html[data-theme] .cy-acts .btn{text-overflow:clip}
+
+/* ===== v35 · calendários deslizando para o lado + lista do mês ===== */
+html[data-theme] .mscroll{display:flex;align-items:flex-start;height:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;transition:height .25s ease}
+.mscroll::-webkit-scrollbar{display:none}
+.mscroll>.mmonth{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.mscroll .mlabel{display:none}
+html[data-theme] .mgrid.ciclo .mscroll{height:auto}
+html:is([data-skin="paisagem"],[data-skin="turma"],[data-skin="natal"],[data-skin="brutal"],[data-skin="candy"]) .mscroll>.mmonth{padding:0 2px}
+/* lista do mês */
+.mlist{margin-top:14px}
+.ml-head h2{margin:0}
+.ml-head h2 .muted{font-weight:600}
+.ml-day{display:flex;gap:12px;padding:12px 0 2px;border-top:1px solid var(--line);margin-top:10px}
+.ml-head+.ml-day{border-top:0;margin-top:4px}
+.ml-dh{flex:none;width:46px;min-height:46px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;border-radius:14px;color:var(--text);cursor:pointer}
+.ml-dh b{font-size:1.2rem;line-height:1}
+.ml-dh small{font-size:.66rem;font-weight:800;color:var(--muted);text-transform:uppercase}
+.ml-day.today .ml-dh b{color:var(--accent)}
+.ml-day.sel .ml-dh{background:var(--accent)}
+.ml-day.sel .ml-dh b,.ml-day.sel .ml-dh small{color:#fff}
+.ml-rows{flex:1;min-width:0}
+.ml-rows .mp-row{margin-top:6px;padding:10px 12px}
+.ml-rows .mp-row:first-child{margin-top:0}
+.ml-rows .mp-time{min-width:78px;font-size:.74rem}
+.ml-empty{margin:12px 0 0}
+.ml-open{display:block;margin:8px 0 0}
+.hol-row{background:color-mix(in srgb,var(--hol) 12%,var(--surface));box-shadow:inset 5px 0 0 var(--hol);cursor:default}
+/* lista do ciclo */
+.ml-cy{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;padding:12px 0;border-top:1px solid var(--line);color:var(--text);font:inherit;font-size:.92rem;cursor:pointer}
+.ml-head+.ml-cy{border-top:0;margin-top:4px}
+.ml-cy i{flex:none;width:16px;height:16px;border-radius:5px;background:var(--cy)}
+.ml-cy.pred i{background:transparent;box-shadow:inset 0 -5px 0 var(--cy);border-radius:2px}
+.ml-cy.fert i{width:10px;height:10px;border-radius:50%;margin:0 3px}
+.ml-cy.ov i{width:12px;height:12px;border-radius:50%;margin:0 2px;background:#8B5CF6}
+.ml-cy.log i{width:8px;height:8px;border-radius:50%;margin:0 4px;background:var(--muted)}
+.ml-cy span{flex:1;min-width:0;line-height:1.35}
+.ml-cy small{flex:none;color:var(--muted);font-weight:700;font-size:.74rem;white-space:nowrap}
+/* lista do mês: o dia não estica; horário em cima e nome embaixo, para o nome ter espaço */
+.ml-day{align-items:flex-start}
+html[data-theme] .ml-rows .mp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tm ic" "tt ic";column-gap:10px;row-gap:2px;align-items:center}
+html[data-theme] .ml-rows .mp-time{grid-area:tm;min-width:0;font-size:.72rem;line-height:1.2;background:none;padding:0;color:var(--muted);text-align:left;width:auto}
+html[data-theme] .ml-rows .mp-t{grid-area:tt;line-height:1.3}
+html[data-theme] .ml-rows .mp-row>span[aria-hidden]{grid-area:ic}
+
+/* =========================================================
+   AJUSTES 16/12: captura rápida, mural de inspiração, novo compromisso
+   ========================================================= */
+
+/* 1) CAPTURA RÁPIDA: janela alta, o campo e o botão ficam acima do teclado */
+@media (hover:none) and (pointer:coarse){
+  .sheet:has(form[data-form=capture]){min-height:min(86dvh,calc(var(--vvh,100dvh) - 12px))}
+}
+
+/* 2) MURAL DE INSPIRAÇÃO */
+.vb{margin:16px 0 4px;padding:16px;overflow:hidden}
+.vb h3{margin:0;font-size:1.05rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.vb-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.vb-h .vb-add{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 14px}
+.vb-grid{display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:96px}
+.vb-ph{position:relative;display:block;padding:0;border:0;margin:0;overflow:hidden;cursor:pointer;grid-column:span 3;
+  border-radius:calc(var(--radius) * .62);background:var(--surface2);box-shadow:0 2px 8px rgba(20,12,60,.12)}
+.vb-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.vb-ph:active img{transform:scale(1.05)}
+.vb-ph:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vb-grid.n1 .vb-ph{grid-column:1/-1;grid-row:span 2}
+.vb-grid.n2 .vb-ph{grid-row:span 2}
+.vb-grid.n3 .vb-ph:first-child{grid-column:span 4;grid-row:span 2}
+.vb-grid.n3 .vb-ph:not(:first-child){grid-column:span 2}
+.vb-grid.n5 .vb-ph:nth-child(n+3),.vb-grid.n6 .vb-ph{grid-column:span 2}
+.vb-empty{text-align:center;padding:22px 20px 20px}
+.vb-empty h3{margin:0 0 6px}
+.vb-empty p{margin:0 auto 16px;max-width:300px;line-height:1.45}
+.vb-empty .vb-add{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.vb-art{display:flex;justify-content:center;margin:2px 0 14px}
+.vb-art span{display:block;width:60px;padding:5px 5px 15px;margin:0 -5px;background:#fff;border-radius:6px;box-shadow:0 6px 16px rgba(20,12,60,.16)}
+.vb-art i{display:grid;place-items:center;height:48px;border-radius:3px;font-style:normal;font-size:1.55rem}
+.vb-art span:nth-child(1){transform:rotate(-9deg) translateY(5px)}
+.vb-art span:nth-child(1) i{background:#CFEFF5}
+.vb-art span:nth-child(2){transform:rotate(2deg);position:relative;z-index:1}
+.vb-art span:nth-child(2) i{background:#E4DBFF}
+.vb-art span:nth-child(3){transform:rotate(10deg) translateY(5px)}
+.vb-art span:nth-child(3) i{background:#FFDCE6}
+.vb-big{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain;margin:4px 0 16px;
+  border-radius:calc(var(--radius) * .8);background:var(--surface2)}
+.vb-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vb-acts .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;white-space:nowrap}
+[data-skin="brutal"] .vb-ph{border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+[data-skin="caderno"] .vb-ph{border:1.5px solid #D3C8B2;box-shadow:none}
+[data-skin="turma"] .vb-ph,[data-skin="natal"] .vb-ph{border:var(--bd,2px solid #1B1B1B)}
+
+/* 3) NOVO COMPROMISSO: diagramação alinhada */
+/* seletor de tipo: ícone em cima, nome embaixo, os três do mesmo tamanho */
+.kind-seg label{min-width:0}
+.kind-seg span,.sheet .kind-seg span{flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:6px 4px;font-size:1.15rem;line-height:1.1;white-space:nowrap;text-align:center}
+.kind-seg .ks-t{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:inherit;font-size:.78rem;letter-spacing:-.01em}
+[data-skin="natal"] .kind-seg .ks-t{font-size:.7rem}
+/* todos os campos com a mesma altura (52 px) e o texto no meio */
+form[data-form=saveTask]:is(.is-appt,:has([name=kind][value=compromisso]:checked)) :is(input:not([type=radio]):not([type=checkbox]):not([type=file]):not([type=hidden]),select){min-height:52px;padding-top:14px;padding-bottom:14px;line-height:24px}
+form[data-form=saveTask]:is(.is-appt,:has([name=kind][value=compromisso]:checked)) .fld{margin-bottom:16px}
+.ap-fields{margin-top:4px}
+.ap-fields .fld{margin:0 0 16px}
+.ap-fields .fld>span{display:flex;align-items:center;gap:6px;min-height:20px;line-height:20px;white-space:nowrap;overflow:hidden}
+.ap-fields .ap-i{flex:none;display:inline-grid;place-items:center;width:1.2em;font-style:normal;font-size:1rem;line-height:1;letter-spacing:0}
+.ap-row{gap:12px}
+.ap-fields .ap-gap{margin-top:8px}
+/* data e horário: caixa sempre do mesmo tamanho, mesmo vazia, com ícone à direita */
+.ap-fields input[type=date],.ap-fields input[type=time]{position:relative;display:block;width:100%;height:52px;padding-right:42px;text-align:left;font-variant-numeric:tabular-nums}
+.ap-fields input::-webkit-date-and-time-value{text-align:left;min-height:24px;line-height:24px;margin:0}
+.ap-fields input::-webkit-datetime-edit{padding:0;line-height:24px}
+.ap-fields input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.ap-fields .fld:has(>input[type=date]),.ap-fields .fld:has(>input[type=time]){position:relative}
+.ap-fields .fld:has(>input[type=date])::after,.ap-fields .fld:has(>input[type=time])::after{content:"";position:absolute;right:15px;bottom:17px;width:18px;height:18px;pointer-events:none;
+  background:var(--accent);opacity:.9;-webkit-mask:var(--ap-ic) center/contain no-repeat;mask:var(--ap-ic) center/contain no-repeat}
+.ap-fields .fld:has(>input[type=date]){--ap-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='17' rx='3'/%3E%3Cpath d='M8 2.5v4M16 2.5v4M3 10h18'/%3E%3C/svg%3E")}
+.ap-fields .fld:has(>input[type=time]){--ap-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+.ap-fields p.hint{margin:-6px 2px 16px;line-height:1.45}
+/* "Dura mais de um dia" e "É on-line": linha inteira com chave liga/desliga */
+.ap-tg{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0 0 16px;padding:0 12px 0 16px;
+  border-radius:18px;background:var(--surface2);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;-webkit-user-select:none;user-select:none}
+.ap-tg input{position:absolute;opacity:0;pointer-events:none}
+.ap-tg-t{display:flex;align-items:center;gap:8px;min-width:0;font-weight:700;font-size:.95rem;color:var(--text)}
+.ap-tg-t .ap-i{font-size:1rem}
+.ap-sw{position:relative;flex:none;width:48px;height:28px;border-radius:99px;background:color-mix(in srgb,var(--muted) 38%,transparent);transition:background-color .2s}
+.ap-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ap-tg input:checked~.ap-sw{background:var(--accent)}
+.ap-tg input:checked~.ap-sw::after{transform:translateX(20px)}
+.ap-tg input:focus-visible~.ap-sw{outline:3px solid var(--accent);outline-offset:2px}
+[data-skin="vidro"] .ap-tg{background:rgba(255,255,255,.1)}
+[data-skin="vidro"] .ap-tg input:checked~.ap-sw::after{background:#2A1B66}
+/* "Mais opções": o subtítulo do compromisso fica embaixo, sem grudar no título,
+   e não aparece mais repetido na tela de nova tarefa */
+details.opts>summary small.ap-in{display:none}
+form[data-form=saveTask]:is(.is-appt,:has([name=kind][value=compromisso]:checked)) details.opts>summary small.ap-in{display:block}
+/* setinha de "Ou escolha um ícone" sem grudar no texto */
+.ico-more>summary{gap:5px}
+/* =========================================================
+   AJUSTES 16/12 (2): card do ciclo e chave do ciclo na agenda
+   ========================================================= */
+/* card do ciclo: anel com o progresso do ciclo, status e dois números lado a lado */
+.cy-hero{align-items:center;gap:16px;padding:18px 18px 18px 16px}
+.cy-hero::after{right:-18px;top:-20px;bottom:auto;width:84px;height:76px;opacity:.38}
+.cy-day{position:relative;width:88px;height:88px;border:0;gap:2px}
+.cy-day::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(var(--cy) calc(var(--p,0) * 1%),color-mix(in srgb,var(--cy) 22%,transparent) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.cy-day b{font-size:1.9rem;letter-spacing:-.03em}
+.cy-day span{font-size:.6rem;line-height:1.1;text-align:center;max-width:62px}
+.cy-day{gap:0}
+.cy-day b{font-size:2.15rem;font-weight:800;line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.cy-dl{font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1;margin-bottom:3px;padding-left:.14em}
+.cy-day span{max-width:none;margin-top:4px;font-size:.64rem;font-weight:650;letter-spacing:.01em;white-space:nowrap;color:var(--muted)}
+.cy-info{position:relative;z-index:1;flex:1;min-width:0;text-align:left}
+.cy-info .cy-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px 5px 10px;background:color-mix(in srgb,var(--cy) 16%,var(--surface))}
+.cy-now{margin:8px 0 10px;font-size:.95rem;font-weight:700;line-height:1.3;color:var(--text);overflow-wrap:anywhere}
+.cy-now b{font-weight:800}
+.cy-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cy-stat{display:flex;flex-direction:column;min-width:0;padding:7px 9px;border-radius:14px;background:color-mix(in srgb,var(--cy) 10%,var(--surface))}
+.cy-stat b{font-size:.92rem;font-weight:800;line-height:1.2;white-space:nowrap}
+.cy-stat small{font-size:.66rem;font-weight:700;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-skin="candy"] .cy-stat small,[data-skin="natal"] .cy-stat small{font-size:.6rem;letter-spacing:-.01em}
+/* chave "Ciclo menstrual" no filtro da agenda */
+.ag-cy-tg{margin:18px 0 0}
+/* =========================================================
+   TROCA DE ABAS (16/12): suave, sem clarão e sem brilho
+   - o fundo, o topo e a barra ficam parados (nada de tela inteira esmaecendo por cima da outra)
+   - só o conteúdo da aba nova entra, esmaecendo com um deslize curto
+   - a pílula da barra muda sem "duas luzes" e cresce sem quicar
+   ========================================================= */
+html[data-vt^="flip"] main{view-transition-name:view}
+html[data-vt^="flip"]::view-transition-group(root){animation:none}
+html[data-vt^="flip"]::view-transition-old(root){display:none}
+html[data-vt^="flip"]::view-transition-new(root){animation:none;opacity:1;mix-blend-mode:normal}
+html[data-vt^="flip"]::view-transition-group(view){animation:none}
+html[data-vt^="flip"]::view-transition-old(view){display:none}
+html[data-vt^="flip"]::view-transition-new(view){mix-blend-mode:normal}
+html[data-vt="flip-next"]::view-transition-new(view){animation:tabSoftR .34s cubic-bezier(.2,.8,.2,1) both}
+html[data-vt="flip-prev"]::view-transition-new(view){animation:tabSoftL .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tabSoftR{from{opacity:0;transform:translateX(14px)}}
+@keyframes tabSoftL{from{opacity:0;transform:translateX(-14px)}}
+.tabs button{transition:flex-grow .4s cubic-bezier(.22,.9,.3,1),background-color 0s,box-shadow 0s,opacity 0s,color .2s ease}
+/* =========================================================
+   FORMULÁRIOS (16/12): a organização do Novo compromisso em todas as janelas
+   (tarefa, projeto, prova, meta, matéria, etapa, falta, meta do ano, ajustes)
+   - campos da mesma altura (52 px), texto no meio
+   - data e horário sempre do mesmo tamanho, com ícone à direita
+   - pares lado a lado em duas colunas iguais
+   - espaço igual entre os itens
+   ========================================================= */
+.sheet .fld{margin-bottom:16px}
+.sheet .fld>span,.sheet .fld>legend{display:flex;align-items:center;gap:6px;min-height:20px;line-height:20px}
+.sheet .fld>:is(input:not([type=radio]):not([type=checkbox]):not([type=file]):not([type=hidden]):not([type=range]),select){min-height:52px;padding-top:14px;padding-bottom:14px;line-height:24px}
+.sheet .fld>input:is([type=date],[type=time]){position:relative;display:block;width:100%;height:52px;padding-right:42px;text-align:left;font-variant-numeric:tabular-nums}
+.sheet .fld>input:is([type=date],[type=time])::-webkit-date-and-time-value{text-align:left;min-height:24px;line-height:24px;margin:0}
+.sheet .fld>input:is([type=date],[type=time])::-webkit-datetime-edit{padding:0;line-height:24px}
+.sheet .fld>input:is([type=date],[type=time])::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.sheet .fld:has(>input:is([type=date],[type=time])){position:relative}
+.sheet .fld:has(>input:is([type=date],[type=time]))::after{content:"";position:absolute;right:15px;bottom:17px;width:18px;height:18px;pointer-events:none;
+  background:var(--accent);opacity:.9;-webkit-mask:var(--ap-ic) center/contain no-repeat;mask:var(--ap-ic) center/contain no-repeat}
+.sheet .fld:has(>input[type=date]){--ap-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='17' rx='3'/%3E%3Cpath d='M8 2.5v4M16 2.5v4M3 10h18'/%3E%3C/svg%3E")}
+.sheet .fld:has(>input[type=time]){--ap-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+/* pares lado a lado: duas colunas iguais, mesmo espaço entre elas */
+.sheet .more-grid:has(>.fld){gap:0 12px;margin-bottom:0}
+.sheet .more-grid:has(>.fld)+:is(.fld,fieldset,label,div){margin-top:0}
+.sheet .more-grid>.fld{min-width:0}
+/* "Matéria" + "É prova" */
+.sheet .fac-only>.fld{margin-bottom:12px}
+.sheet .fac-only>.tg-exam{margin:0}
+/* texto de ajuda antes do botão de salvar: sem grudar */
+.sheet form>p.hint{margin-bottom:16px}
+/* Prazo: atalhos e caixa de data com o mesmo respiro */
+.sheet .fld>.due-q+input[type=date]{margin-top:10px!important}
+/* Energia: as barrinhas em cima e o nome embaixo, os três do mesmo tamanho */
+.seg span.en{display:inline-flex;flex:none;width:auto;min-height:0;height:12px;padding:0;margin:0;border-radius:0;background:none!important;box-shadow:none!important;gap:2px;align-items:flex-end}
+.sheet .seg:has(.en)>label>span{flex-direction:column;justify-content:center;gap:6px;min-height:58px;line-height:1.1}
+/* Horários da matéria: dia e período na mesma altura dos outros campos */
+.sheet .sl-row select{min-height:52px;line-height:24px}
+.sheet .sl-row{gap:8px;margin-bottom:10px}
+.sheet .sl-row .x{height:52px}
+/* Etapas do projeto (criar): campos com o mesmo acabamento */
+.sheet .stg-f input{min-height:48px;line-height:24px}
+.sheet .stg-b{margin-bottom:10px}
+
+/* PÁGINA DA MATÉRIA: adicionar prova ou tarefa
+   nome em cima; data, "+" e "Adicionar" na linha de baixo, todos da mesma altura */
+.sj-add{gap:10px}
+.sj-add input[name=title]{min-height:50px;line-height:24px}
+.sj-d{position:relative;flex:1 1 0;min-width:0;display:block}
+.sj-d input[type=date]{position:relative;display:block;width:100%;height:50px;min-height:50px;padding-right:42px;text-align:left;font-variant-numeric:tabular-nums}
+.sj-d input::-webkit-date-and-time-value{text-align:left;min-height:24px;line-height:24px;margin:0}
+.sj-d input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.sj-d::after{content:"";position:absolute;right:15px;top:16px;width:18px;height:18px;pointer-events:none;background:var(--accent);opacity:.9;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='17' rx='3'/%3E%3Cpath d='M8 2.5v4M16 2.5v4M3 10h18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='17' rx='3'/%3E%3Cpath d='M8 2.5v4M16 2.5v4M3 10h18'/%3E%3C/svg%3E") center/contain no-repeat}
+.sj-add .more-f{width:50px;height:50px;min-height:50px;border-radius:18px;align-self:stretch}
+.sj-add .btn{min-height:50px;padding:0 18px}
+/* Abrindo com os dados no IndexedDB: espera carregar (evita piscar a tela vazia) */
+html.booting main,html.booting .top{visibility:hidden}
+/* Ciclo → Histórico e ajustes: as duas chaves */
+.cy-tg{margin:12px 0 0}
+.cy-tg+.cy-tg{margin-top:8px}
+.cy-tg+.cy-tg+p{margin-top:12px}
 </style>
 </head>
 <body>
@@ -2726,14 +3194,14 @@ const icoStyle = t => icoOf(t) ? ` style="--ico:'${icoOf(t)}'"` : '';
 const showIco = t => icoOf(t) || CATS[t.cat].icon;
 function bubble(t){ return `<div class="bubble" aria-hidden="true">${photoOf(t) ? `<img src="${esc(photoOf(t))}" alt="">` : showIco(t)}</div>`; }
 // Reduz a foto (máx. 360 px) para não lotar o armazenamento do celular
-function readPhoto(file){
+function readPhoto(file, max = 360, q = 0.75){
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
     img.onload = () => {
-      const s = Math.min(1, 360 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.75));
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q));
     };
     img.onerror = () => { URL.revokeObjectURL(url); rej(); };
     img.src = url;
@@ -2751,9 +3219,28 @@ function picPreview(form){
 /* =========================================================
    3. ESTADO + PERSISTÊNCIA (localStorage)
    ========================================================= */
+// Os dados ficam em dois lugares: localStorage (abre na hora) e IndexedDB (cabe muito mais, para as fotos).
+// Se o localStorage encher, o IndexedDB vira o lugar principal e nada se perde.
+const AT_KEY = STORE_KEY + '.at', BIG_KEY = STORE_KEY + '.big', IDB_NAME = 'foco-db', IDB_STORE = 'kv';
+let storeReady = false, savePending = false, idbP = null;
+function idbOpen(){
+  if (idbP) return idbP;
+  idbP = new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open(IDB_NAME, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore(IDB_STORE);
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('blocked'));
+    } catch(e){ rej(e); }
+  });
+  idbP.catch(() => { idbP = null; });
+  return idbP;
+}
+const idbGet = k => idbOpen().then(db => new Promise((res, rej) => { const q = db.transaction(IDB_STORE).objectStore(IDB_STORE).get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
+const idbPut = (k, v) => idbOpen().then(db => new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); }));
 function load(){
   const base = DEFAULT_STATE();
   try {
+    if (localStorage.getItem(BIG_KEY)) document.documentElement.classList.add('booting');   // dados no IndexedDB: espera carregar
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) return mergeState(base, JSON.parse(raw));
   } catch(e){ /* armazenamento indisponível: usa memória */ }
@@ -2767,17 +3254,57 @@ function mergeState(base, data){
   out.game.chest = Object.assign({claimed:{}, track:0}, out.game.chest || {});
   out.cycle = Object.assign(DEFAULT_STATE().cycle, (data && data.cycle) || {});
   out.tasks = (out.tasks || []).map(t => Object.assign({steps:[], pomos:0, energy:'media', est:30, cat:'pessoal'}, t));
-  ['inbox','blocks','projects','goals','subjects'].forEach(k => { if (!Array.isArray(out[k])) out[k] = []; });
+  ['inbox','blocks','projects','goals','subjects','vision'].forEach(k => { if (!Array.isArray(out[k])) out[k] = []; });
   out.projects = out.projects.map(p => Object.assign({name:'Projeto', desc:'', color:'casa', icon:'', photo:'', start:'', end:'', goal:'', links:[], milestones:[], archived:false}, p));
   out.goals = out.goals.map(g => Object.assign({name:'Meta', desc:'', color:'saude', icon:'', photo:'', due:'', archived:false}, g));
   out.subjects = out.subjects.map(s => Object.assign({name:'Matéria', short:'', prof:'', room:'', term:'', color:'', icon:'', slots:[], absences:0, maxAbs:6, status:'ativa', grade:'', doneAt:''}, s));
   ['reviews','notified','flags'].forEach(k => { if (!out[k] || typeof out[k] !== 'object') out[k] = {}; });
+  // compromisso tem data e hora certas: não ocupa vaga do 1-3-5 no Hoje
+  out.tasks.forEach(t => { if (t.appt && t.plan){ t.plan = null; t.slot = null; } });
+  // "Só aqui" antigo no Ciclo também escondia o ciclo da Agenda: mantém igual
+  if (out.cycle.show === false && out.settings.agCy === undefined) out.settings.agCy = false;
   return out;
 }
 let S = load();
 function save(){
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
-  catch(e){ toast('Não consegui salvar neste navegador. Faça um backup em Ajustes.'); }
+  if (!storeReady){ savePending = true; return Promise.resolve(true); }   // ainda carregando: salva assim que terminar
+  let json; try { json = JSON.stringify(S); } catch(e){ return Promise.resolve(false); }
+  const at = Date.now(); let big = false, lsOK = false;
+  try { big = !!localStorage.getItem(BIG_KEY); } catch(e){}
+  if (!big){
+    try { localStorage.setItem(STORE_KEY, json); localStorage.setItem(AT_KEY, String(at)); lsOK = true; } catch(e){}
+  }
+  return idbPut('state', {json, at}).then(() => true, () => false).then(idbOK => {
+    if (!lsOK && idbOK){   // localStorage cheio: o IndexedDB passa a ser o principal (só agora, que já está salvo lá)
+      try { localStorage.removeItem(STORE_KEY); localStorage.setItem(BIG_KEY, String(at)); localStorage.setItem(AT_KEY, String(at)); } catch(e){}
+    }
+    if (!lsOK && !idbOK){ toast('Não consegui salvar neste navegador. Faça um backup em Ajustes.'); return false; }
+    return true;
+  });
+}
+// Ao abrir: se o IndexedDB tem uma versão mais nova (ou é o lugar principal), usa ela
+function bootStore(){
+  let done = false, big = false;
+  try { big = !!localStorage.getItem(BIG_KEY); } catch(e){}
+  const finish = loaded => {
+    if (done) return; done = true;
+    document.documentElement.classList.remove('booting');
+    // dados estão no IndexedDB e ele não respondeu: não salva nada por cima, para não perder nada
+    if (big && !loaded){ toast('Não consegui abrir seus dados agora. Feche o app e abra de novo.', 8000); return; }
+    storeReady = true;
+    if (savePending){ savePending = false; save(); }
+  };
+  setTimeout(() => finish(false), 4000);
+  idbGet('state').then(rec => {
+    if (done) return;
+    let lsAt = 0; try { lsAt = Number(localStorage.getItem(AT_KEY) || 0); } catch(e){}
+    if (rec && rec.json && (big || (rec.at || 0) > lsAt)){
+      S = mergeState(DEFAULT_STATE(), JSON.parse(rec.json));
+      applyTheme(); fitDay(today()); autoRecurToday(); render();
+    } else if (big){ try { localStorage.removeItem(BIG_KEY); } catch(e){} }
+    finish(true);
+  }).catch(() => finish(false));
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){}
 }
 
 // Estado de interface (não salvo)
@@ -2920,14 +3447,14 @@ function urgency(a, b){
 // "Sugerir meu dia": preenche as vagas livres pelas tarefas mais urgentes
 function autoPlan(){
   const d = today(); let n = 0;
-  const cand = S.tasks.filter(t => !t.done && t.plan !== d).sort(urgency);
+  const cand = S.tasks.filter(t => !t.done && !t.appt && t.plan !== d).sort(urgency);
   cand.forEach(t => { const s = suggestSlot(t); if (hasRoom(d, s)){ t.plan = d; t.slot = s; n++; } });
   if (hasRoom(d, 'sapo')){
-    const frog = S.tasks.filter(t => !t.done && t.plan !== d && t.est >= 30).sort(urgency)[0];
+    const frog = S.tasks.filter(t => !t.done && !t.appt && t.plan !== d && t.est >= 30).sort(urgency)[0];
     if (frog){ frog.plan = d; frog.slot = 'sapo'; n++; }
   }
   SLOT_ORDER.forEach(s => {
-    S.tasks.filter(t => !t.done && t.plan !== d).sort(urgency).forEach(t => {
+    S.tasks.filter(t => !t.done && !t.appt && t.plan !== d).sort(urgency).forEach(t => {
       if (s !== 'sapo' && hasRoom(d, s)){ t.plan = d; t.slot = s; n++; }
     });
   });
@@ -3023,6 +3550,7 @@ function render(){
   const main = $('#view');
   const html = ({hoje:viewHoje, tarefas:viewTarefas, agenda:viewAgenda, projetos:viewProjetos, faculdade:viewFaculdade, foco:viewFoco, voce:viewVoce})[ui.view]();
   main.innerHTML = html;
+  initMonthScrollers();
   if (lastView !== ui.view){ main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); lastView = ui.view; }
   if (ui.view === 'foco') updateRing();
   if (ui.view === 'agenda' && ui.scrollToNow){
@@ -3231,6 +3759,8 @@ const agFs = () => { let a = S.settings.agFilters;
   return a; };
 const agF = () => agFs().length ? 'multi' : 'all';
 const agShowCls = () => { const a = agFs(); return !a.length || a.includes('faculdade') || a.includes('cls'); };
+// ciclo no calendário da Agenda: a mesma chave aparece no filtro da Agenda e em Ciclo → Histórico e ajustes
+const agCyOn = () => S.settings.agCy !== false;
 const agShowMs = () => { const a = agFs(); return !a.length || a.includes('proj'); };
 function agPass(t){ const a = agFs(); return !a.length || a.some(f => f === 'exam' ? !!t.exam : f === 'proj' ? !!t.project : f === 'cls' ? false : t.cat === f); }
 function agFilterBar(){ return ''; }
@@ -3253,6 +3783,7 @@ function agOptionsSheet(){
         <button type="button" class="chip ${a.length ? '' : 'on'}" data-act="agClearF" aria-pressed="${!a.length}">Todas</button>
         ${AG_FILTERS().filter(([k]) => k !== 'all').map(([k, l]) => `<button type="button" class="chip ${a.includes(k) ? 'on' : ''}" data-act="agToggleF" data-f="${k}" aria-pressed="${a.includes(k)}">${a.includes(k) ? '✓ ' : ''}${l}</button>`).join('')}
       </div></div>
+    ${S.cycle.periods.length ? `<label class="ap-tg ag-cy-tg"><input type="checkbox" data-agcy ${agCyOn() ? 'checked' : ''}><span class="ap-tg-t"><i class="ap-i">🌸</i>Ciclo menstrual</span><span class="ap-sw" aria-hidden="true"></span></label>` : ''}
     <button class="btn primary block" data-act="closeSheet" style="margin-top:16px">Pronto</button>`;
 }
 // A agenda mostra só o que passa no filtro (sem mexer nos dados salvos)
@@ -3274,7 +3805,26 @@ function viewAgendaBase(){
   ${S.projects.some(p => !p.archived && projSpan(p)) ? `<button class="proj-toggle ${S.settings.showProj ? 'on' : ''}" data-act="toggleProjCal">🗂️ ${S.settings.showProj ? 'Esconder projetos' : 'Ver projetos'}</button>` : ''}
   ${agFilterBar()}`;
   if (mode === 'mes') return h + monthView(d);
-  return h + weekStrip(d) + (mode === 'grade' ? dayView(d) : dayList(d));
+  return h + weekStrip(d) + holBanner(d) + (mode === 'grade' ? dayView(d) : dayList(d));
+}
+/* Feriados da cidade de São Paulo: nacionais, estadual (9/7) e municipais (25/1 e Corpus Christi). Carnaval = ponto facultativo */
+const HOL_CACHE = {};
+function holidaysSP(y){
+  if (HOL_CACHE[y]) return HOL_CACHE[y];
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const easter = dkey(new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1)), fx = (mm, dd) => `${y}-${pad(mm)}-${pad(dd)}`;
+  const L = [[fx(1, 1), 'Confraternização Universal'], [fx(1, 25), 'Aniversário de São Paulo'], [addDays(easter, -48), 'Carnaval', 1], [addDays(easter, -47), 'Carnaval', 1],
+    [addDays(easter, -2), 'Sexta-feira Santa'], [fx(4, 21), 'Tiradentes'], [fx(5, 1), 'Dia do Trabalho'], [addDays(easter, 60), 'Corpus Christi'],
+    [fx(7, 9), 'Revolução Constitucionalista'], [fx(9, 7), 'Independência do Brasil'], [fx(10, 12), 'Nossa Senhora Aparecida'], [fx(11, 2), 'Finados'],
+    [fx(11, 15), 'Proclamação da República'], [fx(11, 20), 'Dia da Consciência Negra'], [fx(12, 25), 'Natal']];
+  const o = {}; L.forEach(([key, name, opt]) => { o[key] = {name, opt:!!opt}; });
+  return HOL_CACHE[y] = o;
+}
+const holidayOf = k => holidaysSP(+String(k).slice(0, 4))[k] || null;
+function holBanner(k){
+  const x = holidayOf(k); if (!x) return '';
+  return `<div class="hol-banner ${x.opt ? 'opt' : ''}"><span aria-hidden="true">🎉</span><b>${x.opt ? 'Ponto facultativo' : 'Feriado'}</b> · ${x.name}</div>`;
 }
 function startOfWeek(k){ const dow = (parseKey(k).getDay() + 6) % 7; return addDays(k, -dow); }
 
@@ -3286,15 +3836,16 @@ function weekStrip(d){
   for (let i = 0; i < 7; i++){
     const k = addDays(w0, i), dt = parseKey(k);
     const cats = [...new Set(S.blocks.filter(b => b.date === k && getTask(b.taskId)).map(b => getTask(b.taskId).cat))].slice(0, 3);
-    const cyc = S.cycle.show && cyW ? cyClass(cyW, k, 'agenda') : '';
-    h += `<button class="wk-d ${k === d ? 'sel' : ''} ${k === td ? 'today' : ''} ${cyc ? 'cyd' : ''}" data-act="gotoDay" data-date="${k}" aria-label="${fmtDate(k)}">
+    const cyc = agCyOn() && cyW ? cyClass(cyW, k, 'agenda') : '';
+    const hol = holidayOf(k);
+    h += `<button class="wk-d ${k === d ? 'sel' : ''} ${k === td ? 'today' : ''} ${cyc ? 'cyd' : ''} ${hol ? 'hol' : ''}" data-act="gotoDay" data-date="${k}" aria-label="${fmtDate(k)}${hol ? ' · ' + hol.name : ''}">
       <span class="l">${WK_LETTERS[dt.getDay()]}</span><span class="n">${dt.getDate()}</span>
       <span class="dots">${cats.map(c => `<i class="cat-${c}"></i>`).join('')}</span>${wl ? `<span class="wk-pb">${wl.filter(x => k >= x.s && k <= x.e).map(x => `<i class="cat-${projColor(x.p)}"></i>`).join('')}</span>` : ''}</button>`;
   }
   return h + `<button class="arrow" data-act="agShift" data-d="7" aria-label="Próxima semana">›</button></div>`;
 }
 function isLate(b){
-  const t = getTask(b.taskId); if (!t || t.done) return false;
+  const t = getTask(b.taskId); if (!t || t.done || t.appt) return false;
   const d = today();
   return b.date < d || (b.date === d && b.start + b.dur <= nowMin());
 }
@@ -3346,6 +3897,7 @@ function anyCard(t){
   </article>`;
 }
 function planCard(b, isNow){
+  if (getTask(b.taskId).appt) return apptCard(b, isNow);
   const t = getTask(b.taskId), late = isLate(b);
   const sd = t.steps.filter(s => s.done).length;
   return `<article class="card tl-card cat-${t.cat} ${t.done ? 'is-done' : ''} ${late ? 'late' : ''} ${isNow && !t.done ? 'now' : ''}">
@@ -3398,7 +3950,7 @@ function dayView(d){
   let h = `<div class="tray">
     <div class="row-between"><span class="muted small">${ui.pendingPlace ? '👇 Agora toque num horário' : 'Segure e arraste para um horário (ou toque e escolha)'}</span>
     <button class="link small" data-act="trayAll">${ui.trayAll ? 'Só do dia' : 'Todas'}</button></div>
-    <div class="tray-row">${tray.length ? tray.map(t => `<div class="chip-task cat-${t.cat} ${ui.pendingPlace === t.id ? 'sel' : ''}" data-drag-task="${t.id}" data-act="selectPlace" data-id="${t.id}">${esc(t.title)}<small>${fmtMin(blockDur(t))}</small></div>`).join('')
+    <div class="tray-row">${tray.length ? tray.map(t => `<div class="chip-task cat-${t.cat} ${ui.pendingPlace === t.id ? 'sel' : ''}" data-drag-task="${t.id}" data-act="selectPlace" data-id="${t.id}"><span class="ct-t">${esc(t.title)}</span><small>${fmtMin(blockDur(t))}</small></div>`).join('')
       : `<span class="muted small">${ui.trayAll ? 'Nenhuma tarefa sem horário.' : 'Nada do dia sem horário. Toque em "Todas" para ver mais.'}</span>`}</div>
   </div>`;
 
@@ -3413,8 +3965,8 @@ function dayView(d){
     const t = getTask(b.taskId);
     const late = isLate(b), now = isToday && b.start <= n && n < b.start + b.dur;
     inner += `<div class="buffer" style="top:${(b.start + b.dur - s)*PX}px;height:${st.buffer*PX}px" aria-hidden="true"></div>`;
-    inner += `<div class="gblock cat-${t.cat} ${late ? 'late' : ''} ${now && !t.done ? 'now' : ''} ${t.done ? 'is-done' : ''}" data-block="${b.id}" data-act="openBlock" data-b="${b.id}" style="top:${(b.start - s)*PX}px;height:${b.dur*PX}px">
-      <div class="b-title">${late ? '⏰ ' : ''}${esc(t.title)}</div><div class="b-time">${hm(b.start)}–${hm(b.start + b.dur)}${late ? ' · atrasado' : ''}</div></div>`;
+    inner += `<div class="gblock cat-${t.cat} ${late ? 'late' : ''} ${now && !t.done ? 'now' : ''} ${t.done ? 'is-done' : ''} ${b.dur * PX < 30 ? 'short tiny' : b.dur * PX < 58 ? 'short' : ''} ${b.ap ? 'ap-multi' : ''}" data-block="${b.id}" data-act="openBlock" data-b="${b.id}" style="top:${(b.start - s)*PX}px;height:${b.dur*PX}px">
+      <div class="b-title">${late ? '⏰ ' : ''}${t.appt ? '📅 ' : ''}${esc(t.title)}${b.ap ? ` <small>(${b.ap[0]}/${b.ap[1]})</small>` : ''}</div><div class="b-time">${hm(b.start)}–${hm(b.start + b.dur)}${late ? ' · atrasado' : ''}${t.appt && apptWhere(t) ? ' · ' + apptWhere(t) : ''}</div></div>`;
   });
   if (isToday && n >= s && n <= e) inner += `<div class="now-line" style="top:${(n - s)*PX}px"></div>`;
   inner += `<div class="drop-ind" id="dropInd" hidden></div>`;
@@ -3426,9 +3978,9 @@ function dayView(d){
 const WK_HEAD = ['S','T','Q','Q','S','S','D'];
 const hShort = m => `${Math.floor(m/60)}h${m%60 ? pad(m%60) : ''}`;
 function monthView(d){
-  return `${monthGrid(d, 'agenda')}
-    <div class="mlegend"><span><i class="lg-ev"></i>horário</span><span><i class="lg-due"></i>prazo</span><span><i class="lg-proj"></i>↻ repete</span>${S.cycle.show && S.cycle.periods.length ? '<span><i class="lg-cy"></i>menstruação</span><span><i class="lg-cyp"></i>prevista</span>' : ''}</div>
-    ${monthDayPanel(d)}`;
+  return `${monthScroller('agenda', d)}
+    <div class="mlegend"><span><i class="lg-ev"></i>horário</span><span><i class="lg-due"></i>prazo</span><span><i class="lg-proj"></i>↻ repete</span><span><i class="lg-hol"></i>feriado</span>${agCyOn() && S.cycle.periods.length ? '<span><i class="lg-cy"></i>menstruação</span><span><i class="lg-cyp"></i>prevista</span>' : ''}</div>
+    ${monthLists('agenda', d)}`;
 }
 // Painel abaixo do mês: tudo do dia selecionado, com título inteiro e horário
 function monthDayPanel(k){
@@ -3453,47 +4005,192 @@ function monthDayPanel(k){
       : msItems.length ? '' : `<p class="muted small" style="margin:8px 0 0">Nada marcado. Toque em "Abrir dia" para planejar.</p>`}
   </section>`;
 }
-// Grade mensal reaproveitada pela Agenda (com eventos) e pelo Ciclo (compacta)
-function monthGrid(anchor, mode){
-  const a = parseKey(anchor), td = today();
-  const first = dkey(new Date(a.getFullYear(), a.getMonth(), 1));
-  const last = dkey(new Date(a.getFullYear(), a.getMonth() + 1, 0));
-  const g0 = startOfWeek(first), weeks = Math.ceil((daysBetween(g0, last) + 1) / 7), gEnd = addDays(g0, weeks*7 - 1);
-  const cy = (S.cycle.show || mode === 'ciclo') ? cycleCalc() : null;
-  // Ocorrências futuras das tarefas recorrentes (projeção, aparecem tracejadas)
+// Meses empilhados que rolam na vertical, como num app de calendário (Agenda › Mês e Ciclo)
+const M_BACK = 6, M_AHEAD = 12;
+const month1 = k => { const d = parseKey(k); return dkey(new Date(d.getFullYear(), d.getMonth(), 1)); };
+const addMonths = (k, n) => { const d = parseKey(k); return dkey(new Date(d.getFullYear(), d.getMonth() + n, 1)); };
+const monthName = k => { const d = parseKey(k); return MON_FULL[d.getMonth()].replace(/^./, c => c.toUpperCase()); };
+function monthScroller(mode, sel){
+  const ak = mode === 'agenda' ? 'mAnchorAg' : 'mAnchorCy';
+  if (!ui[ak]) ui[ak] = month1(sel);
+  // só recentra no dia escolhido quando a intenção é mostrá-lo (não ao esticar a faixa rolando)
+  if (ui['mTop_' + mode] == null && !ui['mRe_' + mode] && (sel < addMonths(ui[ak], -M_BACK) || sel >= addMonths(ui[ak], M_AHEAD + 1))) ui[ak] = month1(sel);
+  const cy = (mode === 'ciclo' || agCyOn()) ? cycleCalc() : null;
+  let h = `<div class="mgrid ${mode} mscroll-wrap"><div class="mhead">${WK_HEAD.map(l => `<span>${l}</span>`).join('')}</div><div class="mscroll" data-mode="${mode}">`;
+  for (let i = -M_BACK; i <= M_AHEAD; i++) h += monthBlock(addMonths(ui[ak], i), mode, cy, sel);
+  return h + `</div></div>`;
+}
+// dia do ciclo, período fértil e ovulação (estimados) de um dia qualquer
+function cyCellInfo(cy, k){
+  if (!cy) return null;
+  const starts = cy.ps.map(p => p.start).concat(cy.preds).filter(s => s <= k).sort();
+  if (!starts.length) return null;
+  const n = daysBetween(starts[starts.length - 1], k) + 1;
+  if (n > cy.cycleLen + 14) return null;
+  const ov = cy.cycleLen - 14;
+  return {n, ov:n === ov, fert:n >= ov - 4 && n <= ov + 1};
+}
+function monthBlock(mk, mode, cy, sel){
+  const a = parseKey(mk), td = today(), first = mk, last = dkey(new Date(a.getFullYear(), a.getMonth() + 1, 0));
+  const g0 = startOfWeek(first), lead = daysBetween(g0, first), days = daysBetween(first, last) + 1, weeks = Math.ceil((lead + days) / 7);
+  const gEnd = addDays(g0, weeks * 7 - 1);
   const proj = {};
   if (mode === 'agenda') S.tasks.filter(t => t.rec && !t.done && t.due).forEach(t => {
     let k = t.due;
-    for (let i = 0; i < 62; i++){ k = nextOcc(t.rec, k); if (!k || k > gEnd) break; (proj[k] = proj[k] || []).push(t); }
+    for (let i = 0; i < 400; i++){ k = nextOcc(t.rec, k); if (!k || k > last) break; if (k >= first) (proj[k] = proj[k] || []).push(t); }
   });
-  const lanes = mode === 'agenda' && S.settings.showProj ? projLanes(g0, gEnd) : null;
-  let h = `<div class="mgrid ${mode}"><div class="mhead">${WK_HEAD.map(l => `<span>${l}</span>`).join('')}</div><div class="mbody">`;
-  for (let i = 0; i < weeks*7; i++){
-    const k = addDays(g0, i), dd = parseKey(k), inM = k >= first && k <= last;
-    const cls = [inM ? '' : 'out', k === td ? 'today' : '', mode === 'agenda' && k === ui.agDate ? 'sel' : '', cy ? cyClass(cy, k, mode) : ''].join(' ');
-    let ev = '', pb = '';
+  const lanes = mode === 'agenda' && S.settings.showProj ? projLanes(first, last) : null;
+  let h = `<section class="mmonth" data-m="${mk}"><div class="mlabel">${monthName(mk)} <span>${a.getFullYear()}</span></div><div class="mbody">`;
+  for (let i = 0; i < weeks * 7; i++){
+    const k = addDays(g0, i);
+    if (k < first || k > last){ h += `<span class="mcell blank" aria-hidden="true"></span>`; continue; }
+    const dd = parseKey(k);
+    if (mode === 'ciclo'){
+      const inf = cyCellInfo(cy, k), act = cy && inActual(cy, k), pred = cy && inPred(cy, k), fut = k > td, log = S.cycle.logs[k];
+      const hasLog = log && (log.energy || log.flow || (log.sym || []).length);
+      const cls = ['cyc', k === td ? 'today' : '', k === sel ? 'sel' : '', act ? 'cy-p' : pred ? 'cy-pp' : inf && inf.ov ? 'cy-ov' : inf && inf.fert ? 'cy-f' : '', ui.cyEdit ? 'editing' : '', ui.cyEdit && fut ? 'fut' : ''].join(' ');
+      h += `<button class="mcell ${cls}" data-act="${ui.cyEdit ? 'cyToggleDay' : 'cyPick'}" data-date="${k}" aria-label="${fmtDate(k)}${act ? ', menstruação' : pred ? ', menstruação prevista' : inf && inf.ov ? ', ovulação estimada' : inf && inf.fert ? ', período fértil estimado' : ''}${inf ? ', dia ' + inf.n + ' do ciclo' : ''}" ${ui.cyEdit && fut ? 'disabled' : ''}>
+        <span class="mnum">${dd.getDate()}</span>${inf ? `<small class="cyn">${inf.n}</small>` : ''}
+        ${ui.cyEdit ? `<i class="cy-chk ${act ? 'on' : ''}" aria-hidden="true">${act ? '✓' : ''}</i>` : !act && !pred && inf && (inf.fert || inf.ov) ? `<i class="cy-dot ${inf.ov ? 'ov' : ''}" aria-hidden="true"></i>` : ''}
+        ${hasLog && !ui.cyEdit ? '<i class="cy-note" aria-hidden="true"></i>' : ''}</button>`;
+      continue;
+    }
+    const cls = [k === td ? 'today' : '', k === sel ? 'sel' : '', cy ? cyClass(cy, k, mode) : '', holidayOf(k) ? 'hol' : ''].join(' ');
+    let pb = '';
     if (lanes){
       const here = lanes.filter(x => k >= x.s && k <= x.e), dow = (dd.getDay() + 6) % 7;
       if (here.length) for (let L = 0; L <= Math.max(...here.map(x => x.lane)); L++){
         const x = here.find(y => y.lane === L);
-        pb += x ? `<span class="pbar cat-${projColor(x.p)} ${k === x.s ? 'st' : ''} ${k === x.e ? 'en' : ''}">${k === x.s || dow === 0 ? esc(x.p.name) : ''}</span>` : '<span class="pbar gap"></span>';
+        pb += x ? `<span class="pbar cat-${projColor(x.p)} ${k === x.s ? 'st' : ''} ${k === x.e ? 'en' : ''}">${k === x.s || dow === 0 || k === first ? esc(x.p.name) : ''}</span>` : '<span class="pbar gap"></span>';
       }
     }
-    if (mode === 'agenda'){
-      const items = [];
-      const blocked = new Set();
-      S.blocks.filter(b => b.date === k && getTask(b.taskId)).sort((x,y) => x.start - y.start).forEach(b => {
-        const t = getTask(b.taskId); blocked.add(t.id);
-        items.push(`<span class="mev cat-${t.cat} ${t.done ? 'done' : ''} ${isLate(b) ? 'late' : ''}">${esc(t.title)}</span>`);
-      });
-      S.tasks.filter(t => t.due === k && !blocked.has(t.id)).forEach(t => items[t.exam ? 'unshift' : 'push'](`<span class="mev due cat-${t.cat} ${t.done ? 'done' : ''}">${t.exam ? '📝 ' : ''}${esc(t.title)}</span>`));
-      (proj[k] || []).forEach(t => items.push(`<span class="mev proj cat-${t.cat}">${esc(t.title)}</span>`));
-      if (agShowMs()) S.projects.forEach(p => p.milestones.filter(m => m.due === k).forEach(m => items.unshift(`<span class="mev ms cat-${projColor(p)} ${m.done ? 'done' : ''}">🏁 ${esc(m.title)}</span>`)));
-      ev = items.slice(0, 3).join('') + (items.length > 3 ? `<span class="mmore">+${items.length - 3}</span>` : '');
-    }
-    h += `<button class="mcell ${cls}" data-act="${mode === 'agenda' ? 'monthDay' : 'cycleDay'}" data-date="${k}" aria-label="${fmtDate(k)}"><span class="mnum">${dd.getDate()}</span>${pb}${ev}</button>`;
+    const items = [], blocked = new Set();
+    S.blocks.filter(b => b.date === k && getTask(b.taskId)).sort((x,y) => x.start - y.start).forEach(b => {
+      const t = getTask(b.taskId); blocked.add(t.id);
+      items.push(`<span class="mev cat-${t.cat} ${t.done ? 'done' : ''} ${isLate(b) ? 'late' : ''}">${esc(t.title)}</span>`);
+    });
+    S.tasks.filter(t => t.due === k && !blocked.has(t.id)).forEach(t => items[t.exam ? 'unshift' : 'push'](`<span class="mev due cat-${t.cat} ${t.done ? 'done' : ''}">${t.exam ? '📝 ' : ''}${esc(t.title)}</span>`));
+    (proj[k] || []).forEach(t => items.push(`<span class="mev proj cat-${t.cat}">${esc(t.title)}</span>`));
+    if (agShowMs()) S.projects.forEach(p => p.milestones.filter(m => m.due === k).forEach(m => items.unshift(`<span class="mev ms cat-${projColor(p)} ${m.done ? 'done' : ''}">🏁 ${esc(m.title)}</span>`)));
+    { const hol = holidayOf(k); if (hol) items.unshift(`<span class="mev hol ${hol.opt ? 'opt' : ''}">${hol.name}</span>`); }
+    const ev = items.slice(0, 3).join('') + (items.length > 3 ? `<span class="mmore">+${items.length - 3}</span>` : '');
+    h += `<button class="mcell ${cls}" data-act="monthDay" data-date="${k}" aria-label="${fmtDate(k)}"><span class="mnum">${dd.getDate()}</span>${pb}${ev}</button>`;
   }
-  return h + `</div></div>`;
+  return h + `</div></section>`;
+}
+// depois de desenhar: volta ao mês onde estava; ao deslizar, troca o nome do mês e a lista; nas pontas, estica a faixa
+function initMonthScrollers(){
+  document.querySelectorAll('.mscroll').forEach(sc => {
+    const mode = sc.dataset.mode, re = ui['mRe_' + mode];
+    const go = m => { const el = sc.querySelector(`.mmonth[data-m="${m}"]`); if (el) sc.scrollLeft = el.offsetLeft; };
+    if (re){ go(re.m); ui['mRe_' + mode] = null; }
+    else if (ui['mTop_' + mode] != null) sc.scrollLeft = ui['mTop_' + mode];
+    else go(month1(mode === 'agenda' ? ui.agDate : ui.cySel));
+    ui['mTop_' + mode] = sc.scrollLeft; mSync(sc, true);
+    let raf = 0, idle = 0;
+    sc.addEventListener('scroll', () => {
+      if (!sc.isConnected) return;
+      ui['mTop_' + mode] = sc.scrollLeft;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (sc.isConnected) mSync(sc); });
+      clearTimeout(idle); idle = setTimeout(() => {
+        if (!sc.isConnected || Date.now() - (ui._mReAt || 0) < 800) return;
+        const n = sc.querySelectorAll('.mmonth').length, i = Math.round(sc.scrollLeft / (sc.clientWidth || 1));
+        if (i <= 0 || i >= n - 1) mReanchor(sc);
+      }, 200);
+    }, {passive:true});
+  });
+}
+function mIndex(sc){ return Math.round(sc.scrollLeft / (sc.clientWidth || 1)); }
+function mCurrent(sc){ const secs = sc.querySelectorAll('.mmonth'); return secs[Math.max(0, Math.min(secs.length - 1, mIndex(sc)))] || null; }
+function mSync(sc, force){
+  const secs = sc.querySelectorAll('.mmonth'); if (!secs.length) return;
+  const x = sc.scrollLeft / (sc.clientWidth || 1), i0 = Math.max(0, Math.min(secs.length - 1, Math.floor(x))), i1 = Math.max(0, Math.min(secs.length - 1, Math.ceil(x)));
+  sc.style.height = Math.max(secs[i0].offsetHeight, secs[i1].offsetHeight) + 'px';   // a altura acompanha o mês (5 ou 6 semanas)
+  const cur = secs[Math.max(0, Math.min(secs.length - 1, Math.round(x)))];
+  if (!force && sc.dataset.cur === cur.dataset.m) return;
+  sc.dataset.cur = cur.dataset.m; mLabel(sc);
+  document.querySelectorAll(`.mlist[data-mode="${sc.dataset.mode}"]`).forEach(l => { l.hidden = l.dataset.m !== cur.dataset.m; });
+}
+function mLabel(sc){
+  const cur = mCurrent(sc); if (!cur) return;
+  const lab = document.querySelector(sc.dataset.mode === 'agenda' ? '.ag-top .ag-day' : '#cyLabel'); if (!lab) return;
+  const b = lab.querySelector('b'), s = lab.querySelector('span:not(.pz-num)'), pz = lab.querySelector('.pz-num');
+  if (b) b.textContent = monthName(cur.dataset.m); if (s) s.textContent = cur.dataset.m.slice(0, 4); if (pz) pz.textContent = cur.dataset.m.slice(5, 7);
+}
+function mReanchor(sc){
+  if (!sc.isConnected) return; ui._mReAt = Date.now();
+  const mode = sc.dataset.mode, cur = mCurrent(sc); if (!cur) return;
+  ui[mode === 'agenda' ? 'mAnchorAg' : 'mAnchorCy'] = cur.dataset.m;
+  ui['mRe_' + mode] = {m:cur.dataset.m, off:0}; render();
+}
+function monthJump(mode, delta){
+  const sc = document.querySelector(`.mscroll[data-mode="${mode}"]`); if (!sc) return false;
+  const target = addMonths(sc.dataset.cur || month1(today()), delta), el = sc.querySelector(`.mmonth[data-m="${target}"]`);
+  if (!el){ ui[mode === 'agenda' ? 'mAnchorAg' : 'mAnchorCy'] = target; ui['mRe_' + mode] = {m:target, off:0}; render(); return true; }
+  sc.scrollTo({left:el.offsetLeft, behavior:'smooth'}); return true;
+}
+// ---------- embaixo de cada mês: tudo que está marcado ----------
+function monthLists(mode, sel){
+  const ak = mode === 'agenda' ? 'mAnchorAg' : 'mAnchorCy'; let h = '';
+  for (let i = -M_BACK; i <= M_AHEAD; i++){
+    const mk = addMonths(ui[ak], i);
+    h += `<section class="card pad mlist ${mode}" data-mode="${mode}" data-m="${mk}" ${mk === month1(sel) ? '' : 'hidden'}>${mode === 'agenda' ? agMonthList(mk, sel) : cyMonthList(mk)}</section>`;
+  }
+  return h;
+}
+const monthLast = mk => { const a = parseKey(mk); return dkey(new Date(a.getFullYear(), a.getMonth() + 1, 0)); };
+const rangeTxt = (s, e) => s === e ? shortDate(s) : s.slice(0, 7) === e.slice(0, 7) ? `${parseKey(s).getDate()} – ${shortDate(e)}` : `${shortDate(s)} – ${shortDate(e)}`;
+function agMonthList(mk, sel){
+  const last = monthLast(mk), td = today(), proj = {};
+  S.tasks.filter(t => t.rec && !t.done && t.due).forEach(t => {
+    let k = t.due;
+    for (let i = 0; i < 400; i++){ k = nextOcc(t.rec, k); if (!k || k > last) break; if (k >= mk) (proj[k] = proj[k] || []).push(t); }
+  });
+  const row = (t, time, late, isProj) => `<div class="mp-row cat-${t.cat} ${t.done ? 'is-done' : ''} ${isProj ? 'proj' : ''}" ${isProj ? '' : `data-act="openTask" data-id="${t.id}"`}>
+      <span class="mp-time ${late ? 'late-txt' : ''}">${time}</span><span class="mp-t">${t.appt ? '📅 ' : ''}${esc(t.title)}</span><span aria-hidden="true">${showIco(t)}</span></div>`;
+  let body = '', n = 0;
+  for (let k = mk; k <= last; k = addDays(k, 1)){
+    const rows = [], blocked = new Set(), hol = holidayOf(k);
+    if (hol) rows.push(`<div class="mp-row hol-row"><span class="mp-time">${hol.opt ? 'facultativo' : 'feriado'}</span><span class="mp-t">${hol.name}</span><span aria-hidden="true">🎉</span></div>`);
+    if (agShowMs()) S.projects.forEach(p => p.milestones.filter(m => m.due === k).forEach(m => rows.push(`<div class="mp-row ms cat-${projColor(p)} ${m.done ? 'is-done' : ''}" data-act="openProject" data-id="${p.id}"><span class="mp-time">🏁 marco</span><span class="mp-t">${esc(m.title)} <small class="muted">· ${esc(p.name)}</small></span><span aria-hidden="true">${icoOf(p) || '📁'}</span></div>`)));
+    S.blocks.filter(b => b.date === k && getTask(b.taskId)).sort((x,y) => x.start - y.start).forEach(b => {
+      const t = getTask(b.taskId); blocked.add(t.id);
+      rows.push(row(t, `${hm(b.start)}–${hm(b.start + b.dur)}`, isLate(b)));
+    });
+    S.tasks.filter(t => t.due === k && !blocked.has(t.id)).forEach(t => rows.push(row(t, t.exam ? '📝 prova' : 'prazo')));
+    (proj[k] || []).forEach(t => rows.push(row(t, '↻ repete', false, true)));
+    if (!rows.length && k !== sel) continue;
+    n += rows.length;
+    const d = parseKey(k);
+    body += `<div class="ml-day ${k === sel ? 'sel' : ''} ${k === td ? 'today' : ''}"><button class="ml-dh" data-act="monthDay" data-date="${k}" aria-label="${fmtDate(k)}"><b>${d.getDate()}</b><small>${DOW[d.getDay()]}</small></button>
+      <div class="ml-rows">${rows.join('') || '<p class="muted small ml-empty">Nada marcado neste dia.</p>'}${k === sel ? `<button class="link ml-open" data-act="monthOpen" data-date="${k}">Abrir o dia ›</button>` : ''}</div></div>`;
+  }
+  return `<div class="row-between ml-head"><h2>${monthName(mk)} <span class="muted">${mk.slice(0, 4)}</span></h2><span class="muted small">${n ? `${n} ${n === 1 ? 'item' : 'itens'}` : ''}</span></div>
+    ${body || `<p class="muted small" style="margin:10px 0 0">Nada marcado em ${MON_FULL[parseKey(mk).getMonth()]}.</p>`}`;
+}
+function cyMonthList(mk){
+  const cy = cycleCalc(); if (!cy) return '';
+  const last = monthLast(mk), rows = [];
+  const add = (k, cls, label, extra, act) => rows.push({k, h:`<button class="ml-cy ${cls}" ${act}><i aria-hidden="true"></i><span>${label}</span>${extra ? `<small>${extra}</small>` : ''}</button>`});
+  cy.ps.forEach(p => { const s = p.start, e = periodEndOf(cy, p); if (e < mk || s > last) return;
+    add(s < mk ? mk : s, 'per', `<b>Menstruação</b> · ${rangeTxt(s, e)}`, `${daysBetween(s, e) + 1} dia${daysBetween(s, e) ? 's' : ''}`, `data-act="cyPick" data-date="${s}"`); });
+  cy.preds.forEach(s => { const e = addDays(s, cy.periodLen - 1); if (e < mk || s > last) return;
+    add(s < mk ? mk : s, 'pred', `<b>Menstruação prevista</b> · ${rangeTxt(s, e)}`, 'estimada', `data-act="cyPick" data-date="${s}"`); });
+  const starts = cy.ps.map(p => p.start).concat(cy.preds).sort();
+  starts.forEach((s, i) => {
+    const ov = addDays(s, cy.cycleLen - 15), f0 = addDays(ov, -4), f1 = addDays(ov, 1), nx = starts[i + 1];
+    if (nx && nx <= f1) return;                                   // ciclo encurtado: a janela não vale
+    if (f1 >= mk && f0 <= last) add(f0 < mk ? mk : f0, 'fert', `<b>Período fértil</b> · ${rangeTxt(f0, f1)}`, 'estimado', `data-act="cyPick" data-date="${f0}"`);
+    if (ov >= mk && ov <= last) add(ov, 'ov', `<b>Ovulação</b> · ${shortDate(ov)}`, 'estimada', `data-act="cyPick" data-date="${ov}"`);
+  });
+  Object.keys(S.cycle.logs).filter(k => k >= mk && k <= last).forEach(k => {
+    const L = S.cycle.logs[k], parts = [L.flow && FLOW.find(f => f[0] === L.flow) && `${FLOW.find(f => f[0] === L.flow)[1]} fluxo ${FLOW.find(f => f[0] === L.flow)[2].toLowerCase()}`,
+      L.energy && `${EN_ICO[L.energy]} energia ${ENERGY[L.energy].toLowerCase()}`, ...(L.sym || []).map(s => `${SYM_ICO[s] || '•'} ${s.toLowerCase()}`)].filter(Boolean);
+    if (parts.length) add(k, 'log', `<b>${shortDate(k)}</b> · ${esc(parts.join(' · '))}`, '', `data-act="cyLogOpen" data-date="${k}"`);
+  });
+  rows.sort((a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
+  return `<div class="row-between ml-head"><h2>Em ${MON_FULL[parseKey(mk).getMonth()]} <span class="muted">${mk.slice(0, 4)}</span></h2></div>
+    ${rows.length ? rows.map(r => r.h).join('') : `<p class="muted small" style="margin:10px 0 0">Nada marcado neste mês.</p>`}`;
 }
 
 /* ---------- 7.6 RECORRÊNCIA ---------- */
@@ -3629,7 +4326,7 @@ function projLanes(from, to){
   return out;
 }
 function datesField(v){
-  return `<div class="more-grid"><label class="fld"><span>Início</span><input type="date" name="start" value="${esc(v.start || '')}"></label>
+  return `<div class="more-grid"><label class="fld"><span>📅 Início</span><input type="date" name="start" value="${esc(v.start || '')}"></label>
     <label class="fld"><span>⏳ Prazo final</span><input type="date" name="end" value="${esc(v.end || '')}"></label></div>`;
 }
 function stageBlock(i){
@@ -3741,8 +4438,9 @@ function viewProjeto(p){
   h += `<ol class="trail">` + p.milestones.map((m, i) => {
     const ts = stageTasks(p, m).sort((a, b) => (a.done - b.done) || (a.createdAt - b.createdAt)), dn = ts.filter(t => t.done).length;
     const last = i === p.milestones.length - 1, state = m.done ? 'done' : i === cur ? 'cur' : 'next', late = !m.done && m.due && m.due < today();
-    return `<li class="stg ${state} cat-${c}">
+    return `<li class="stg ${state} cat-${c}" data-sid="${m.id}">
       <div class="stg-dot" aria-hidden="true">${m.done ? '✓' : last && i > 0 ? '🏁' : i + 1}</div>
+      ${p.milestones.length > 1 ? `<button class="drag-h stg-drag" type="button" data-sort="stage" data-id="${p.id}" aria-label="Segure e arraste para mudar a ordem da etapa ${esc(m.title)}">${BARS_SVG}</button>` : ''}
       <details class="stg-card" ${fold('stg-' + m.id, state === 'cur')}>
         <summary class="stg-head">
           <span class="stg-k">${m.done ? 'Etapa concluída' : i === cur ? 'Etapa atual' : `Etapa ${i + 1}`}${m.due ? ` · <span class="${late ? 'late-txt' : ''}">📅 ${dueLabel(m.due)}</span>` : ''}</span>
@@ -3809,7 +4507,7 @@ function absSheet(id, i){
   const s = getSubj(id); if (!s){ closeSheet(); return ''; }
   const list = absSorted(s), a = list[i], max = s.maxAbs || 6;
   if (a) return `<h2>🙋 Falta ${i + 1} de ${max}</h2><p class="muted small">${esc(s.name)}</p>
-    <form data-form="saveAbs" data-id="${s.id}" data-abs="${a.id}"><label class="fld"><span>Data da falta</span><input type="date" name="date" value="${esc(a.date || '')}"></label>
+    <form data-form="saveAbs" data-id="${s.id}" data-abs="${a.id}"><label class="fld"><span>Data da falta</span><input type="date" name="date" value="${esc(a.date || '')}" max="${today()}"></label>
       <button class="btn primary block" type="submit">Salvar data</button></form>
     <button class="btn small danger block" style="margin-top:10px" data-act="rmAbs" data-id="${s.id}" data-abs="${a.id}">Remover esta falta</button>`;
   if (list.length >= max) return `<h2>Limite atingido</h2><p class="muted">Você já marcou ${list.length} faltas em ${esc(s.name)}.</p><button class="btn block" data-act="closeSheet">Ok</button>`;
@@ -3887,12 +4585,6 @@ function timetable(){
     .map(({s, sl}) => `<button class="tt2-x" data-act="openSubject" data-id="${s.id}" style="--cat:${sjColor(s)}"><span aria-hidden="true">${sjIco(s)}</span><span>${esc(s.short || s.name)} <small>· ${slotTxt(sl)}</small></span></button>`).join('');
   return h;
 }
-function cellSheet(dw, start){
-  const p = PERIODS.find(x => x[0] === start) || PERIODS[0], subs = activeSubjects();
-  return `<h2>${DOW_FULL[dw]}, ${p[0]}–${p[1]}</h2>
-    ${subs.length ? `<p class="muted small">Qual matéria tem aula aqui?</p>${subs.map(s => `<button class="pick" data-act="cellPick" data-id="${s.id}" data-dow="${dw}" data-p="${p[0]}" style="--cat:${sjColor(s)}"><span class="pick-ico" aria-hidden="true">${sjIco(s)}</span><span class="pick-t">${esc(s.name)}</span><small>${(s.slots || []).map(slotTxt).join(' · ')}</small></button>`).join('')}` : ''}
-    <button class="btn primary block" style="margin-top:12px" data-act="newSubjectAt" data-dow="${dw}" data-p="${p[0]}">+ Nova matéria neste horário</button>`;
-}
 function viewFaculdade(){
   const cur = ui.subjId && getSubj(ui.subjId);
   if (cur) return viewMateria(cur);
@@ -3938,7 +4630,7 @@ function subjCard(s){
   return `<div class="card sj-card" ${sjStyle(s)}>
     <div class="sj-top" data-act="openSubject" data-id="${s.id}"><span class="sj-ico" aria-hidden="true">${sjIco(s)}</span>
       <span class="sj-b"><b>${esc(s.name)}</b><small>${[s.prof, s.room && '📍 ' + s.room].filter(Boolean).map(esc).join(' · ') || 'Toque para ver'}</small>
-      ${(s.slots || []).length ? `<small>🕐 ${s.slots.map(slotTxt).join(' · ')}</small>` : ''}</span><span class="sj-go" aria-hidden="true">›</span></div>
+      ${(s.slots || []).length ? `<small>🕐 ${s.slots.map(sl => `<span class="nw">${slotTxt(sl)}</span>`).join(' · ')}</small>` : ''}</span><span class="sj-go" aria-hidden="true">›</span></div>
     ${ex ? `<div class="sj-ex">📝 ${esc(ex.title)} · ${dueLabel(ex.due)}</div>` : ''}
     <div class="sj-abs"><span class="small"><b>Faltas ${a.n}/${a.max}</b> · ${a.msg}</span>${absDots(s)}</div>
     ${open.length ? `<div class="muted small" style="margin-top:6px">${open.length} tarefa${open.length > 1 ? 's' : ''} em aberto</div>` : ''}
@@ -3950,7 +4642,7 @@ function viewMateria(s){
   let h = `<button class="pj-back" data-act="subjBack">‹ ${done ? 'Histórico' : 'Aulas'}</button>
   <section class="card sj-hero" ${sjStyle(s)}>
     <div class="sj-hero-top"><span class="sj-ico big" aria-hidden="true">${sjIco(s)}</span>
-      <div class="sj-hero-b"><h2>${esc(s.name)}</h2><div class="muted small">${[s.prof, s.room && '📍 ' + s.room, s.term && '🗓 ' + s.term].filter(Boolean).map(esc).join(' · ')}</div></div>
+      <div class="sj-hero-b"><h2>${esc(s.name)}</h2><div class="muted small">${[s.prof, s.room && '📍 ' + s.room, s.term && '🗓 ' + s.term].filter(Boolean).map(x => `<span class="nw">${esc(x)}</span>`).join(' · ')}</div></div>
       <button class="btn small" data-act="editSubject" data-id="${s.id}" aria-label="Editar matéria">✏️</button></div>
     ${done ? `<div class="sj-done">✅ Concluída${s.grade ? ` · conceito <b>${esc(s.grade)}</b>` : ''}${s.doneAt ? ` em ${shortDate(s.doneAt)}` : ''}</div>`
       : (s.slots || []).length ? `<div class="sj-slots">${s.slots.map(sl => `<span>${slotTxt(sl)}</span>`).join('')}</div>` : `<button class="link" data-act="editSubject" data-id="${s.id}">+ adicionar horários</button>`}
@@ -3964,10 +4656,10 @@ function viewMateria(s){
     <p class="hint" style="margin-top:6px">Toque numa bolinha vazia para registrar uma falta com data. Numa marcada, você muda a data ou remove.</p></section>`;
   h += `<h2 class="slot-h"><span class="sh-ico sh-late">📝</span>Provas <span class="muted small">${exams.length}</span></h2>
     ${exams.length ? `<ul class="st-list loose">${exams.map(stTask).join('')}</ul>` : '<p class="muted small" style="margin:4px 0">Nenhuma prova cadastrada.</p>'}
-    <form class="quick wrap sj-add" data-form="addSubjTask" data-id="${s.id}" data-exam="1"><input name="title" placeholder="+ Prova (ex.: P1)" autocomplete="off" aria-label="Nome da prova" required><input type="date" name="due" aria-label="Data da prova"><button type="button" class="more-f" data-act="subjMore" aria-label="Mais campos: recorrência, observações, energia, tempo" title="Mais campos">+</button><button class="btn primary small" type="submit">Adicionar</button></form>`;
+    <form class="quick wrap sj-add" data-form="addSubjTask" data-id="${s.id}" data-exam="1"><input name="title" placeholder="+ Prova (ex.: P1)" autocomplete="off" aria-label="Nome da prova" required><label class="sj-d"><input type="date" name="due" aria-label="Data da prova"></label><button type="button" class="more-f" data-act="subjMore" aria-label="Mais campos: recorrência, observações, energia, tempo" title="Mais campos">+</button><button class="btn primary small" type="submit">Adicionar</button></form>`;
   h += `<h2 class="slot-h"><span class="sh-ico sh-media">✏️</span>Tarefas <span class="muted small">${tasks.length}</span></h2>
     ${tasks.length ? `<ul class="st-list loose">${tasks.map(stTask).join('')}</ul>` : '<p class="muted small" style="margin:4px 0">Nenhuma tarefa aberta.</p>'}
-    <form class="quick wrap sj-add" data-form="addSubjTask" data-id="${s.id}"><input name="title" placeholder="+ Tarefa (ex.: Lista 2)" autocomplete="off" aria-label="Nome da tarefa" required><input type="date" name="due" aria-label="Prazo"><button type="button" class="more-f" data-act="subjMore" aria-label="Mais campos: recorrência, observações, energia, tempo" title="Mais campos">+</button><button class="btn primary small" type="submit">Adicionar</button></form>`;
+    <form class="quick wrap sj-add" data-form="addSubjTask" data-id="${s.id}"><input name="title" placeholder="+ Tarefa (ex.: Lista 2)" autocomplete="off" aria-label="Nome da tarefa" required><label class="sj-d"><input type="date" name="due" aria-label="Prazo"></label><button type="button" class="more-f" data-act="subjMore" aria-label="Mais campos: recorrência, observações, energia, tempo" title="Mais campos">+</button><button class="btn primary small" type="submit">Adicionar</button></form>`;
   if (fin.length) h += `<details class="group" ${fold('sj-fin', false)}><summary>Concluídas (${fin.length})</summary><ul class="st-list loose">${fin.map(stTask).join('')}</ul></details>`;
   h += done ? `<button class="btn block" style="margin-top:18px" data-act="reopenSubject" data-id="${s.id}">↩ Voltar para a grade</button>`
     : `<button class="btn block conclude" style="margin-top:18px" data-act="concludeAsk" data-id="${s.id}">✅ Concluir matéria</button><p class="hint center">Sai da grade e vai para o histórico.</p>`;
@@ -4040,7 +4732,7 @@ function shortcutGrid(){
     ${tile('sc-conq', 'openVoce', 'data-tab="conquistas"', lv.icon, 'Conquistas', `<small>🏆 ${fmtN(yearStats().total)} / ${fmtN(yearStats().goalEff)} no ano</small><small>Nv ${lv.level} · missões ${misN}/${MISSIONS.length}</small>`)}
     ${tile('sc-proj', 'go', 'data-view="projetos"', p ? (icoOf(p) || '🗂️') : '🗂️', 'Projetos', `<small>${p ? esc(p.name) + (p.end ? ' · ' + daysLeftLabel(p.end) : '') : 'Crie o primeiro'}</small>`)}
     ${tile('sc-ideia', 'openInbox', '', '💡', 'Ideias', `<small>${S.inbox.length ? `${S.inbox.length} na caixa de entrada` : 'Caixa vazia'}</small>`)}
-    ${tile('sc-cy', 'openVoce', 'data-tab="ciclo"', '🌸', 'Ciclo', `<small>${cy ? `Dia ${cy.day} do ciclo` : 'Acompanhar'}</small>`)}
+    ${tile('sc-cy', 'openVoce', 'data-tab="ciclo"', '🌸', 'Ciclo', `<small>${cy && S.cycle.show ? `Dia ${cy.day} do ciclo` : 'Acompanhar'}</small>`)}
   </div></details>`;
 }
 
@@ -4124,6 +4816,7 @@ function yearGoalSheet(){
     <button class="btn primary block" type="submit">Salvar meta</button></form>`;
 }
 function xpForTask(t){
+  if (t.appt) return 0;   // compromisso não conta pontos (pontos são para resultados)
   if (t.exam) return 50;
   if (t.plan === today() && SLOTS[t.slot]) return {sapo:40, media:20, pequena:10}[t.slot];
   return clamp(5 + Math.round((t.est || 15) / 6), 5, 30);
@@ -4193,12 +4886,35 @@ function goalStats(g){
 }
 function viewMetas(){
   const gs = S.goals.filter(g => !g.archived), arc = S.goals.filter(g => g.archived);
-  let h = `<div class="metas-intro"><h2>Seus sonhos, em passos ✨</h2><p class="muted small" style="margin:4px 0 0">Cada meta guarda os projetos e as tarefas que te levam até ela.</p></div>
+  let h = visionBoard() + `<div class="metas-intro"><h2>Seus sonhos, em passos ✨</h2><p class="muted small" style="margin:4px 0 0">Cada meta guarda os projetos e as tarefas que te levam até ela.</p></div>
     <button class="btn primary block" data-act="newGoal" style="margin:10px 0 4px">+ Nova meta</button>`;
   h += gs.length ? gs.map(goalCard).join('')
     : `<div class="empty"><div class="big-emoji">🌟</div><h2>Que tal sonhar um pouco?</h2><p class="muted">Ex.: "Morar sozinha", "Fazer intercâmbio", "Correr 10 km". Coloque uma foto que te inspire.</p></div>`;
   if (arc.length) h += `<details class="group"><summary>🏆 Realizadas (${arc.length})</summary>${arc.map(goalCard).join('')}</details>`;
   return h;
+}
+/* ---------- MURAL DE INSPIRAÇÃO (topo das Metas) ---------- */
+const VB_MAX = 6;
+function visionBoard(){
+  const v = (S.vision || []).slice(0, VB_MAX), n = v.length;
+  const add = (cls, txt) => `<label class="${cls}">${txt}<input type="file" accept="image/*" data-vision="" hidden></label>`;
+  if (!n) return `<section class="card vb vb-empty">
+    <div class="vb-art" aria-hidden="true"><span><i>🏝️</i></span><span><i>🎓</i></span><span><i>💖</i></span></div>
+    <h3>📌 Mural de inspiração</h3>
+    <p class="muted small">Coloque fotos do que você sonha: lugares, conquistas, pessoas. Elas ficam aqui, no topo das suas metas.</p>
+    ${add('btn primary small vb-add', '📷 Adicionar foto')}
+  </section>`;
+  return `<section class="card vb">
+    <div class="vb-h"><h3>📌 Mural de inspiração</h3>${n < VB_MAX ? add('btn small vb-add', '+ Foto') : `<small class="muted">${n} de ${VB_MAX} fotos</small>`}</div>
+    <div class="vb-grid n${n}">${v.map((p, i) => `<button class="vb-ph" data-act="visionOpen" data-id="${p.id}" aria-label="Abrir a foto ${i + 1} do mural"><img src="${esc(p.src)}" alt="" loading="lazy"></button>`).join('')}</div>
+  </section>`;
+}
+function visionSheet(id){
+  const p = (S.vision || []).find(x => x.id === id); if (!p){ closeSheet(); return ''; }
+  return `<h2>📌 Mural de inspiração</h2>
+    <img class="vb-big" src="${esc(p.src)}" alt="Foto do mural de inspiração">
+    <div class="vb-acts"><label class="btn">🔄 Trocar foto<input type="file" accept="image/*" data-vision="${p.id}" hidden></label>
+    <button class="btn danger" data-act="visionDel" data-id="${p.id}">🗑️ Remover</button></div>`;
 }
 function goalCard(g){
   const s = goalStats(g), c = projColor(g), ph = photoOf(g);
@@ -4374,27 +5090,24 @@ function viewCiclo(){
     <p class="muted small">${CY_DISCLAIMER}</p></div>`;
   const ph = phaseOf(cy, td), P = PHASES[ph], inP = inActual(cy, td), log = S.cycle.logs[td] || {};
   const toNext = daysBetween(td, cy.next);
-  const m = parseKey(ui.cyMonth);
+  if (!ui.cySel) ui.cySel = td;
   let h = `<section class="card cy-hero">
-    <div class="cy-day"><b>${cy.day}</b><span>dia do ciclo</span></div>
-    <div style="flex:1;min-width:0"><span class="cy-pill">${P.icon} ${P.name}</span>
-      <p class="small" style="margin:8px 0 0">${cy.open ? `Menstruação em andamento.` : cy.late ? `Prevista há <b>${cy.late} dia(s)</b>. Registre quando vier.` : `Próxima menstruação ~ <b>${fmtDate(cy.next)}</b> (em ${toNext} dia${toNext !== 1 ? 's' : ''})`}</p>
-      <p class="muted small" style="margin:2px 0 0">Ciclo médio: ${cy.cycleLen} dias · menstruação: ${cy.periodLen} dias</p></div>
+    <div class="cy-day" style="--p:${Math.max(4, Math.min(100, Math.round(cy.day / cy.cycleLen * 100)))}"><small class="cy-dl">dia</small><b>${cy.day}</b><span>do ciclo</span></div>
+    <div class="cy-info"><span class="cy-pill">${P.icon} ${P.name}</span>
+      <p class="cy-now">${cy.open ? `Menstruação em andamento.` : cy.late ? `Prevista há <b>${cy.late} dia(s)</b>. Registre quando vier.` : `Próxima menstruação ~ <b>${fmtDate(cy.next)}</b> (em ${toNext} dia${toNext !== 1 ? 's' : ''})`}</p>
+      <div class="cy-stats"><span class="cy-stat"><b>${cy.cycleLen} dias</b><small>ciclo médio</small></span><span class="cy-stat"><b>${cy.periodLen} dias</b><small>menstruação</small></span></div></div>
   </section>
   ${cy.open ? `<button class="btn block" data-act="cyEnd">Menstruação acabou hoje</button>` : `<button class="btn primary block" data-act="cyStart">🩸 Menstruação começou hoje</button>`}
-  <details class="card pad fold-card" style="margin-top:14px" ${fold('cy-log', false)}><summary><h2 style="margin:0">💭 Como você está hoje?</h2><span class="muted small">${[log.energy && ENERGY[log.energy], log.flow, ...(log.sym || [])].filter(Boolean).length ? 'registrado ✓' : 'registrar'}</span></summary>
-    <div class="fld"><span>Energia</span><div class="seg sm">${Object.entries(ENERGY).map(([k,l]) => `<button class="${log.energy === k ? 'on' : ''}" data-act="cyLog" data-k="energy" data-v="${k}">${l}</button>`).join('')}</div></div>
-    ${inP ? `<div class="fld"><span>Fluxo</span><div class="seg sm">${[['leve','Leve'],['medio','Médio'],['intenso','Intenso']].map(([k,l]) => `<button class="${log.flow === k ? 'on' : ''}" data-act="cyLog" data-k="flow" data-v="${k}">${l}</button>`).join('')}</div></div>` : ''}
-    <div class="fld" style="margin:0"><span>Sintomas</span><div class="chips">${SYMPTOMS.map(sy => `<button class="chip ${(log.sym || []).includes(sy) ? 'on' : ''}" data-act="cyLog" data-k="sym" data-v="${sy}">${sy}</button>`).join('')}</div></div>
-  </details>
+  <div class="ag-top cy-top"><button class="pill-btn ${ui.cySel === td ? 'on' : ''}" data-act="cyToday">Hoje</button>
+    <button class="icon-btn" data-act="cyJump" data-d="-1" aria-label="Mês anterior">‹</button>
+    <div class="ag-day" id="cyLabel"><b>${monthName(ui.cySel)}</b><span>${ui.cySel.slice(0, 4)}</span></div>
+    <button class="icon-btn" data-act="cyJump" data-d="1" aria-label="Próximo mês">›</button></div>
+  ${monthScroller('ciclo', ui.cySel)}
+  <div class="mlegend cy-legend"><span><i class="lg-cy"></i>menstruação</span><span><i class="lg-cyp"></i>prevista</span><span><i class="lg-f"></i>fértil</span><span><i class="lg-ov"></i>ovulação</span><span class="muted">estimados</span></div>
+  ${monthLists('ciclo', ui.cySel)}
+  ${cyPanel(ui.cySel)}
   <div class="banner cyb"><span>${P.tip}</span></div>
-  <div class="ag-nav"><button class="icon-btn" data-act="cyMonth" data-d="-1" aria-label="Mês anterior">‹</button>
-    <span class="ag-label">${MON_FULL[m.getMonth()].replace(/^./, c => c.toUpperCase())} ${m.getFullYear()}</span>
-    <button class="icon-btn" data-act="cyMonth" data-d="1" aria-label="Próximo mês">›</button></div>
-  ${monthGrid(ui.cyMonth, 'ciclo')}
-  <div class="mlegend"><span><i class="lg-cy"></i>menstruação</span><span><i class="lg-cyp"></i>prevista</span><span><i class="lg-f"></i>fértil (estimado)</span></div>
-  <p class="muted small center">Toque num dia para registrar ou corrigir.</p>
-  <details class="more"><summary>Histórico e ajustes</summary>
+  <details class="more" ${fold('cy-hist', false)}><summary>Histórico e ajustes</summary>
     ${cy.ps.slice().reverse().slice(0, 8).map((p, i, arr) => {
       const nxt = i > 0 ? arr[i-1].start : null;
       return `<div class="hist"><b>${ddmm(p.start)}</b><span class="muted small">${daysBetween(p.start, periodEndOf(cy, p)) + 1} dias de menstruação${nxt ? ` · ciclo de ${daysBetween(p.start, nxt)} dias` : ' · ciclo atual'}</span></div>`;
@@ -4402,24 +5115,62 @@ function viewCiclo(){
     <div class="stepper"><span>Ciclo padrão</span><button class="btn small" data-act="cyLen" data-k="cycleLen" data-d="-1">−</button><b>${S.cycle.cycleLen} dias</b><button class="btn small" data-act="cyLen" data-k="cycleLen" data-d="1">+</button></div>
     <div class="stepper"><span>Menstruação padrão</span><button class="btn small" data-act="cyLen" data-k="periodLen" data-d="-1">−</button><b>${S.cycle.periodLen} dias</b><button class="btn small" data-act="cyLen" data-k="periodLen" data-d="1">+</button></div>
     <p class="muted small">Os padrões só valem até haver histórico suficiente (2+ ciclos).</p>
-    <div class="seg sm"><button class="${S.cycle.show ? 'on' : ''}" data-act="cyShow" data-v="1">Mostrar no calendário e em Hoje</button><button class="${!S.cycle.show ? 'on' : ''}" data-act="cyShow" data-v="0">Só aqui</button></div>
+    <label class="ap-tg cy-tg"><input type="checkbox" data-cyshow ${S.cycle.show ? 'checked' : ''}><span class="ap-tg-t"><i class="ap-i">☀️</i>Mostrar em Hoje</span><span class="ap-sw" aria-hidden="true"></span></label>
+    <label class="ap-tg cy-tg"><input type="checkbox" data-agcy ${agCyOn() ? 'checked' : ''}><span class="ap-tg-t"><i class="ap-i">📅</i>Mostrar na Agenda</span><span class="ap-sw" aria-hidden="true"></span></label>
     <p class="muted small">${CY_DISCLAIMER}</p>
     <button class="btn small danger" data-act="cyWipe">Apagar dados do ciclo</button>
   </details>`;
   return h;
 }
-function cycleDaySheet(k){
-  const cy = cycleCalc(), act = cy && inActual(cy, k), pred = cy && inPred(cy, k);
-  const p = cy && cy.ps.filter(x => x.start <= k && daysBetween(x.start, k) <= 14).pop();
-  const log = S.cycle.logs[k];
-  return `<h2>${fmtDate(k)}</h2>
-    <p class="muted">${act ? '🩸 Menstruação registrada' : pred ? '🌸 Menstruação prevista' : cy ? PHASES[phaseOf(cy, k)].name : 'Sem registro'}</p>
-    ${log && ((log.sym || []).length || log.energy || log.flow) ? `<p class="small">${[log.flow && 'Fluxo ' + log.flow, log.energy && 'Energia ' + ENERGY[log.energy].toLowerCase(), ...(log.sym || [])].filter(Boolean).join(' · ')}</p>` : ''}
-    <div class="actions">
-      ${!act && k <= today() ? `<button class="btn primary" data-act="cySetStart" data-date="${k}">🩸 Começou neste dia</button>` : ''}
-      ${p && k >= p.start && k <= today() ? `<button class="btn" data-act="cySetEnd" data-date="${k}">Terminou neste dia</button>` : ''}
-      ${act && p ? `<button class="btn ghost danger" data-act="cyRemove" data-start="${p.start}">Remover este registro</button>` : ''}
-    </div>`;
+const SYM_ICO = {'Cólica':'😣','Dor de cabeça':'🤕','Inchaço':'🎈','Seios sensíveis':'💗','Acne':'🔴','Cansaço':'😴','Insônia':'🌙','Ansiedade':'😰','Irritação':'😤','Foco baixo':'🌫️','Desejo de doce':'🍫'};
+const FLOW = [['leve','💧','Leve'],['medio','💧','Médio'],['intenso','🩸','Intenso']];
+const EN_ICO = {baixa:'🪫', media:'🔋', alta:'⚡'};
+function cyStatus(cy, k){
+  const inf = cyCellInfo(cy, k);
+  if (inActual(cy, k)){ const p = cy.ps.filter(x => x.start <= k).pop(); return `🩸 Menstruação · dia ${daysBetween(p.start, k) + 1}`; }
+  if (inPred(cy, k)) return '🌸 Menstruação prevista';
+  if (inf && inf.ov) return '🟣 Ovulação (estimada)';
+  if (inf && inf.fert) return '☀️ Período fértil (estimado)';
+  return `${PHASES[phaseOf(cy, k)].icon} ${PHASES[phaseOf(cy, k)].name}`;
+}
+function cyPanel(k){
+  const cy = cycleCalc(), inf = cyCellInfo(cy, k), td = today(), act = inActual(cy, k), log = S.cycle.logs[k] || {};
+  const tags = [log.flow && FLOW.find(f => f[0] === log.flow) && `${FLOW.find(f => f[0] === log.flow)[1]} Fluxo ${FLOW.find(f => f[0] === log.flow)[2].toLowerCase()}`,
+    log.energy && `${EN_ICO[log.energy]} Energia ${ENERGY[log.energy].toLowerCase()}`, ...(log.sym || []).map(s => `${SYM_ICO[s] || '•'} ${s}`)].filter(Boolean);
+  if (ui.cyEdit) return `<section class="card pad cy-panel editing">
+    <h2 style="margin:0">🩸 Editar menstruação</h2>
+    <p class="muted small" style="margin:6px 0 12px">Toque nos dias em que você menstruou para marcar ou desmarcar. Dias futuros ficam travados.</p>
+    <button class="btn primary block" data-act="cyEdit">Pronto ✓</button></section>`;
+  return `<section class="card pad cy-panel">
+    <div class="row-between"><h2 style="margin:0">${fmtDate(k)}</h2>${inf ? `<span class="cy-dn">Dia ${inf.n} do ciclo</span>` : ''}</div>
+    <p class="cy-st">${cyStatus(cy, k)}</p>
+    ${tags.length ? `<div class="cy-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    <div class="cy-acts"><button class="btn cy-ed" data-act="cyEdit">🩸 Editar menstruação</button><button class="btn cy-lg" data-act="cyLogOpen" data-date="${k}" ${k > td ? 'disabled' : ''}>✏️ Registrar dia</button></div>
+    ${!act && k <= td ? `<button class="link cy-quick" data-act="cySetStart" data-date="${k}">🩸 Menstruação começou neste dia</button>` : ''}
+  </section>`;
+}
+function cyLogSheet(k){
+  const td = today(), cy = cycleCalc(), log = S.cycle.logs[k] || {};
+  const strip = Array.from({length:7}, (_, i) => addDays(k, i - 3));
+  return `<div class="cy-log"><h2 style="margin:0 0 4px">Registrar dia</h2>
+    <div class="cy-strip">${strip.map(x => `<button class="${x === k ? 'on' : ''} ${x === td ? 'td' : ''} ${cy && inActual(cy, x) ? 'per' : ''}" data-act="cyLogDay" data-date="${x}" ${x > td ? 'disabled' : ''}><small>${x === td ? 'hoje' : DOW[parseKey(x).getDay()]}</small><b>${parseKey(x).getDate()}</b></button>`).join('')}</div>
+    <p class="muted small" style="margin:6px 0 0">${fmtDate(k)}${cy ? ' · ' + cyStatus(cy, k) : ''}</p>
+    <div class="cy-sec"><h3>Fluxo</h3><div class="cy-chips">${FLOW.map(([v, ico, l]) => `<button class="cy-chip ${log.flow === v ? 'on' : ''}" data-act="cyLog" data-date="${k}" data-k="flow" data-v="${v}"><i>${ico}</i>${l}</button>`).join('')}</div></div>
+    <div class="cy-sec"><h3>Energia</h3><div class="cy-chips">${Object.entries(ENERGY).map(([v, l]) => `<button class="cy-chip ${log.energy === v ? 'on' : ''}" data-act="cyLog" data-date="${k}" data-k="energy" data-v="${v}"><i>${EN_ICO[v]}</i>${l}</button>`).join('')}</div></div>
+    <div class="cy-sec"><h3>Sintomas</h3><div class="cy-chips">${SYMPTOMS.map(sy => `<button class="cy-chip ${(log.sym || []).includes(sy) ? 'on' : ''}" data-act="cyLog" data-date="${k}" data-k="sym" data-v="${sy}"><i>${SYM_ICO[sy] || '•'}</i>${sy}</button>`).join('')}</div></div>
+    <button class="btn primary block" style="margin-top:16px" data-act="closeSheet">Pronto</button></div>`;
+}
+// dias marcados como menstruação <-> registros {início, fim}
+function periodDaySet(){
+  const cy = cycleCalc(), s = new Set(); if (!cy) return s;
+  cy.ps.forEach(p => { const e = periodEndOf(cy, p); for (let k = p.start; k <= e; k = addDays(k, 1)) s.add(k); });
+  return s;
+}
+function setPeriodDays(set){
+  const td = today(), wasOpen = S.cycle.periods.some(p => !p.end && p.start <= td && daysBetween(p.start, td) < 10);
+  const runs = [];
+  [...set].sort().forEach(k => { const r = runs[runs.length - 1]; if (r && addDays(r.end, 1) === k) r.end = k; else runs.push({start:k, end:k}); });
+  S.cycle.periods = runs.map(r => ({start:r.start, end:wasOpen && r.end === td ? null : r.end}));
 }
 
 /* =========================================================
@@ -4431,7 +5182,7 @@ function openSheet(fn){
   const w = $('#sheetWrap'); w.hidden = false; document.documentElement.classList.add('lock');
   const sb = $('#sheetBody'); sb.classList.add('fresh'); setTimeout(() => sb.classList.remove('fresh'), 700);
   requestAnimationFrame(() => w.classList.add('open'));
-  const af = $('#sheetBody [autofocus]'); if (af) af.focus();
+  const af = $('#sheetBody [autofocus]'); if (af){ try { af.focus({preventScroll:true}); } catch(_){ af.focus(); } }
 }
 function refreshSheet(){
   if (!ui.sheet) return;
@@ -4443,7 +5194,7 @@ function refreshSheet(){
   const vv = window.visualViewport; if (!vv) return;
   const fit = () => {
     const w = document.getElementById('sheetWrap'); if (!w) return;
-    const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    const kb = Math.max(0, window.innerHeight - vv.height);
     if (w.hidden || kb < 60){ w.style.top = w.style.height = w.style.bottom = ''; document.documentElement.style.removeProperty('--vvh'); return; }
     w.style.top = vv.offsetTop + 'px'; w.style.height = vv.height + 'px'; w.style.bottom = 'auto';
     document.documentElement.style.setProperty('--vvh', vv.height + 'px');
@@ -4456,14 +5207,51 @@ function refreshSheet(){
 })();
 // micropasso: toque no texto, edite, Enter ou tocar fora salva (vazio remove o passo)
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('step-ed')){ e.preventDefault(); e.target.blur(); } });
+function saveStepEl(el){
+  const t = getTask(el.dataset.id), s = t && t.steps.find(x => x.id === el.dataset.step); if (!s) return false;
+  const txt = el.textContent.replace(/\s+/g, ' ').trim();
+  if (txt === s.text) return false;
+  if (!txt) t.steps = t.steps.filter(x => x.id !== s.id); else s.text = txt.charAt(0).toUpperCase() + txt.slice(1);
+  save(); render(); setTimeout(refreshSheet, 0); return true;
+}
 document.addEventListener('focusout', e => {
   const el = e.target; if (!el.classList || !el.classList.contains('step-ed')) return;
-  const t = getTask(el.dataset.id), s = t && t.steps.find(x => x.id === el.dataset.step); if (!s) return;
-  const txt = el.textContent.replace(/\s+/g, ' ').trim();
-  if (txt === s.text) return;
-  if (!txt) t.steps = t.steps.filter(x => x.id !== s.id); else s.text = txt.charAt(0).toUpperCase() + txt.slice(1);
-  save(); render(); setTimeout(refreshSheet, 0);
+  saveStepEl(el);
 });
+const BARS_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>';
+const SAVE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>';
+// segurar as 3 barras e arrastar: muda a ordem dos micropassos e das etapas
+const SORT = {s:null};
+document.addEventListener('pointerdown', e => {
+  const h = e.target.closest && e.target.closest('.drag-h'); if (!h || e.button > 0) return;
+  const li = h.closest('li'), list = li && li.parentElement; if (!list) return;
+  e.preventDefault(); e.stopPropagation();
+  try { h.setPointerCapture(e.pointerId); } catch(_){}
+  SORT.s = {h, li, list, id:e.pointerId, moved:false};
+  li.classList.add('sorting'); list.classList.add('sorting-list'); vibrate(8);
+}, {passive:false});
+document.addEventListener('pointermove', e => {
+  const s = SORT.s; if (!s || e.pointerId !== s.id) return;
+  e.preventDefault();
+  const y = e.clientY, items = [...s.list.children].filter(x => x.tagName === 'LI' && x !== s.li);
+  const before = items.find(it => { const r = it.getBoundingClientRect(); return y < r.top + r.height / 2; });
+  if (before){ if (s.li.nextElementSibling !== before){ s.list.insertBefore(s.li, before); s.moved = true; } }
+  else if (items.length && items[items.length - 1].nextElementSibling !== s.li){ items[items.length - 1].after(s.li); s.moved = true; }
+  const sc = s.li.closest('.sheet');
+  if (sc){ const r = sc.getBoundingClientRect(); if (y < r.top + 60) sc.scrollTop -= 10; else if (y > r.bottom - 60) sc.scrollTop += 10; }
+  else if (y < 90) window.scrollBy(0, -10); else if (y > innerHeight - 140) window.scrollBy(0, 10);
+}, {passive:false});
+function endSort(e){
+  const s = SORT.s; if (!s || (e && e.pointerId !== s.id)) return;
+  SORT.s = null; s.li.classList.remove('sorting'); s.list.classList.remove('sorting-list');
+  if (!s.moved) return;
+  const ids = [...s.list.children].filter(x => x.tagName === 'LI').map(x => x.dataset.sid), pos = id => ids.indexOf(id);
+  if (s.h.dataset.sort === 'step'){ const t = getTask(s.h.dataset.id); if (t) t.steps.sort((a, b) => pos(a.id) - pos(b.id)); }
+  else { const p = getProj(s.h.dataset.id); if (p) p.milestones.sort((a, b) => pos(a.id) - pos(b.id)); }
+  save(); render(); if (ui.sheet) setTimeout(refreshSheet, 0); vibrate(10);
+}
+document.addEventListener('pointerup', endSort);
+document.addEventListener('pointercancel', endSort);
 function closeSheet(){
   const w = $('#sheetWrap'); w.classList.remove('open'); document.documentElement.classList.remove('lock');
   ui.sheet = null; ui.reviewChoice = null;
@@ -4475,24 +5263,24 @@ function taskSheet(id){
   const inToday = t.plan === today();
   return `<div class="cat-${t.cat}">
     ${photoOf(t) ? `<img class="sheet-photo" src="${esc(photoOf(t))}" alt="">` : icoOf(t) ? `<div class="sheet-ico" aria-hidden="true">${icoOf(t)}</div><br>` : ''}
-    <span class="cat-pill">${CATS[t.cat].icon} ${CATS[t.cat].label}</span>
+    <div class="tag-row"><span class="cat-pill">${CATS[t.cat].icon} ${CATS[t.cat].label}</span>${t.appt ? `<span class="cat-pill tag-ap">📅 Compromisso</span>` : ''}${projOf(t) ? `<button class="cat-pill tag-pj cat-${projColor(projOf(t))}" data-act="openProject" data-id="${projOf(t).id}">${icoOf(projOf(t)) || '📁'} ${esc(projOf(t).name)}</button>` : ''}${msOf(t) ? `<button class="cat-pill tag-pj cat-${projColor(projOf(t))}" data-act="openProject" data-id="${projOf(t).id}">🏁 ${esc(msOf(t).title)}</button>` : ''}${t.appt && t.appt.task && getTask(t.appt.task) ? `<button class="cat-pill tag-pj cat-${getTask(t.appt.task).cat}" data-act="openTask" data-id="${t.appt.task}">✅ ${esc(getTask(t.appt.task).title)}</button>` : ''}</div>
     <h2>${esc(t.title)}</h2>
-    <div class="meta">${fmtMin(t.est)} · energia ${ENERGY[t.energy].toLowerCase()} ${energyBars(t.energy)}${t.due ? ' · prazo ' + dueLabel(t.due) : ''}${inToday ? ` · em Hoje (${SLOTS[t.slot].label.toLowerCase()})` : ''}${t.rec ? ` · ↻ ${recLabel(t.rec)}` : ''}</div>
-    ${projOf(t) ? `<button class="link" data-act="openProject" data-id="${projOf(t).id}">📁 ${esc(projOf(t).name)}${msOf(t) ? ` · 🏁 ${esc(msOf(t).title)}` : ''} ›</button>` : ''}
+    ${t.appt ? apptInfo(t) : `<div class="meta">${fmtMin(t.est)} · energia ${ENERGY[t.energy].toLowerCase()} ${energyBars(t.energy)}${t.due ? ' · prazo ' + dueLabel(t.due) : ''}${inToday ? ` · em Hoje (${SLOTS[t.slot].label.toLowerCase()})` : ''}${t.rec ? ` · ↻ ${recLabel(t.rec)}` : ''}</div>`}
     ${subjOf(t) ? `<button class="link" data-act="openSubject" data-id="${subjOf(t).id}">🎓 ${esc(subjOf(t).name)}${t.exam ? ' · 📝 prova' : ''} ›</button>` : ''}
     ${stepsHtml(t)}
     <div class="actions">
-      ${t.done ? `<button class="btn primary" data-act="toggleDone" data-id="${t.id}">↺ Reabrir tarefa</button>`
+      ${t.done ? `<button class="btn primary" data-act="toggleDone" data-id="${t.id}">↺ Reabrir ${t.appt ? 'compromisso' : 'tarefa'}</button>`
+               : t.appt ? `<button class="btn primary" data-act="toggleDone" data-id="${t.id}">✓ Marcar como feito</button>`
                : `<button class="btn primary" data-act="focusTask" data-id="${t.id}">▶ Focar agora</button>`}
-      ${!t.steps.length && !t.done ? `<button class="btn" data-act="breakDown" data-id="${t.id}">✂️ Quebrar em micropassos</button>` : ''}
+      ${!t.steps.length && !t.done && !t.appt ? `<button class="btn" data-act="breakDown" data-id="${t.id}">✂️ Quebrar em micropassos</button>` : ''}
     </div>
     <details class="more"><summary>ver mais</summary>
       <div class="more-grid">
         <button class="btn small" data-act="editTask" data-id="${t.id}">✏️ Editar</button>
-        ${!t.done ? `<button class="btn small" data-act="toggleToday" data-id="${t.id}">${inToday ? 'Tirar de Hoje' : 'Pôr em Hoje'}</button>` : ''}
-        ${!t.done ? `<button class="btn small" data-act="scheduleTask" data-id="${t.id}">🗓 Agendar</button>` : ''}
-        ${!t.done && !t.project ? `<button class="btn small" data-act="taskToProject" data-id="${t.id}">🗂️ Virar projeto</button>` : ''}
-        ${t.steps.length ? `<button class="btn small" data-act="breakDown" data-id="${t.id}">✂️ Refazer passos</button>` : ''}
+        ${!t.done && !t.appt ? `<button class="btn small" data-act="toggleToday" data-id="${t.id}">${inToday ? 'Tirar de Hoje' : 'Pôr em Hoje'}</button>` : ''}
+        ${!t.done && !t.appt ? `<button class="btn small" data-act="scheduleTask" data-id="${t.id}">🗓 Agendar</button>` : ''}
+        ${!t.done && !t.project && !t.appt ? `<button class="btn small" data-act="taskToProject" data-id="${t.id}">🗂️ Virar projeto</button>` : ''}
+        ${t.steps.length && !t.appt ? `<button class="btn small" data-act="breakDown" data-id="${t.id}">✂️ Refazer passos</button>` : ''}
         ${inToday && !t.done ? `<button class="btn small" data-act="changeSlot" data-id="${t.id}">Mudar vaga</button>` : ''}
         <button class="btn small danger" data-act="deleteTask" data-id="${t.id}">Excluir</button>
       </div>
@@ -4502,25 +5290,77 @@ function taskSheet(id){
 function stepsHtml(t){
   if (!t.steps.length) return '';
   return `<h3>Micropassos <span class="muted small">(até 5 min cada · toque no texto para editar)</span></h3>
-  <ol class="steps">${t.steps.map(s => `<li class="${s.done ? 'done' : ''}">
+  <ol class="steps">${t.steps.map(s => `<li class="${s.done ? 'done' : ''}" data-sid="${s.id}">
+    ${t.steps.length > 1 ? `<button class="drag-h" type="button" data-sort="step" data-id="${t.id}" aria-label="Segure e arraste para mudar a ordem">${BARS_SVG}</button>` : ''}
     <button class="check sm" data-act="toggleStep" data-id="${t.id}" data-step="${s.id}" aria-label="Marcar passo">${s.done ? '✓' : ''}</button>
     <span class="step-ed" contenteditable="plaintext-only" spellcheck="true" enterkeyhint="done" role="textbox" aria-label="Editar passo" data-id="${t.id}" data-step="${s.id}">${esc(s.text)}</span>
+    <button class="step-save" type="button" data-act="saveStep" data-id="${t.id}" data-step="${s.id}" aria-label="Salvar edição do passo">${SAVE_SVG}</button>
     <button class="x" data-act="removeStep" data-id="${t.id}" data-step="${s.id}" aria-label="Remover passo">×</button></li>`).join('')}</ol>
   <form class="add-step" data-form="addStep" data-id="${t.id}"><input name="text" placeholder="+ passo (comece com um verbo)" autocomplete="off" aria-label="Novo passo"></form>`;
 }
 
+/* ---------- COMPROMISSO: data, horário, local ou link do Teams ---------- */
+const toMinHM = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+function apptFields(v, b, preset){
+  const a = v.appt || {}, multi = !!a.endDate;
+  const date = multi ? a.date : b ? b.date : a.date || preset.plan || (ui.view === 'agenda' && ui.agDate) || today();
+  const st = multi ? a.start || '' : b ? hm(b.start) : a.start || '', en = multi ? a.end || '' : b ? hm(b.start + b.dur) : a.end || '';
+  const lk = a.task ? 't:' + a.task : v.project ? 'p:' + v.project : '';
+  const tasks = S.tasks.filter(x => !x.appt && (!x.done || x.id === a.task)), projs = S.projects.filter(p => !p.archived || p.id === v.project);
+  return `<div class="only-appt ap-fields">
+    <label class="ap-tg ap-multi"><input type="checkbox" name="apMulti" value="1" ${multi ? 'checked' : ''}><span class="ap-tg-t"><i class="ap-i">🗓️</i>Dura mais de um dia</span><span class="ap-sw" aria-hidden="true"></span></label>
+    <div class="ap-row ap-dates"><label class="fld"><span><i class="ap-i">📅</i><span class="ap-one">Data</span><span class="ap-many">Data de início</span></span><input type="date" name="apDate" value="${esc(date)}"></label>
+      <label class="fld ap-d2"><span><i class="ap-i">🏁</i>Data final</span><input type="date" name="apDate2" value="${esc(a.endDate || '')}"></label></div>
+    <div class="ap-row"><label class="fld"><span><i class="ap-i">🕐</i>Começa</span><input type="time" name="apStart" value="${st}"></label>
+      <label class="fld"><span><i class="ap-i">⏳</i>Termina</span><input type="time" name="apEnd" value="${en}"></label></div>
+    <p class="hint ap-many">O horário de começo vale para o primeiro dia e o de término para o último. Deixe vazio se for o dia todo.</p>
+    <label class="fld ap-gap"><span><i class="ap-i">📍</i>Local</span><input name="apPlace" maxlength="120" value="${esc(a.place || '')}" placeholder="Ex.: Sala 3, Av. Paulista 1000" autocomplete="off"></label>
+    <label class="ap-tg ap-on"><input type="checkbox" name="apOnline" value="1" ${a.online ? 'checked' : ''}><span class="ap-tg-t"><i class="ap-i">💻</i>É on-line</span><span class="ap-sw" aria-hidden="true"></span></label>
+    <label class="fld ap-url"><span><i class="ap-i">🔗</i>Link do Teams</span><input name="apUrl" inputmode="url" autocapitalize="off" autocomplete="off" value="${esc(a.url || '')}" placeholder="Cole o link da reunião"></label>
+    ${tasks.length || projs.length ? `<label class="fld"><span>Ligar a uma tarefa ou projeto</span><select name="apLink"><option value="">Nenhum</option>
+      ${tasks.length ? `<optgroup label="Tarefas">${tasks.map(x => `<option value="t:${x.id}" ${lk === 't:' + x.id ? 'selected' : ''}>✅ ${esc(x.title)}</option>`).join('')}</optgroup>` : ''}
+      ${projs.length ? `<optgroup label="Projetos">${projs.map(p => `<option value="p:${p.id}" ${lk === 'p:' + p.id ? 'selected' : ''}>📁 ${esc(p.name)}</option>`).join('')}</optgroup>` : ''}
+    </select></label>` : ''}
+  </div>`;
+}
+function apptWhere(t){ const a = t.appt || {}; return a.online ? '💻 On-line' + (a.place ? ' · ' + esc(a.place) : '') : a.place ? '📍 ' + esc(a.place) : ''; }
+function apptInfo(t){
+  const b = S.blocks.find(x => x.taskId === t.id), a = t.appt;
+  const when = a.endDate ? `📅 ${fmtDate(a.date)}${a.start ? ', ' + a.start : ''} → ${fmtDate(a.endDate)}${a.end ? ', ' + a.end : ''}`
+    : b ? `📅 ${fmtDate(b.date)} · ${hm(b.start)}–${hm(b.start + b.dur)}` : 'Sem data';
+  return `<div class="meta">${when}${apptWhere(t) ? ' · ' + apptWhere(t) : ''}</div>
+    ${a.url ? `<a class="btn ap-join" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">💻 Entrar na reunião (Teams)</a>` : ''}`;
+}
+function apptCard(b, isNow){
+  const t = getTask(b.taskId), a = t.appt;
+  return `<article class="card tl-card ap-card cat-${t.cat} ${t.done ? 'is-done' : ''} ${isNow && !t.done ? 'now' : ''}">
+    <div class="tl-t">${hm(b.start)}${isNow && !t.done ? ' <span class="state">agora</span>' : ''}</div>
+    <div class="tl-row">
+      <button class="check" data-act="toggleDone" data-id="${t.id}" aria-label="${t.done ? 'Desmarcar' : 'Concluir'}: ${esc(t.title)}">${t.done ? '✓' : ''}</button>
+      <div class="ev-main" data-act="openTask" data-id="${t.id}">
+        <div class="ev-title">📅 ${esc(t.title)}</div>
+        <div class="meta">${b.ap ? `<b>dia ${b.ap[0]} de ${b.ap[1]}</b> · ` : ''}${CATS[t.cat].label} · ${hm(b.start)}–${hm(b.start + b.dur)}${apptWhere(t) ? ' · ' + apptWhere(t) : ''}</div>
+        ${a.url && !t.done ? `<a class="go-pill ap-join-pill" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">💻 Entrar no Teams</a>` : ''}
+      </div>
+      ${bubble(t)}
+    </div>
+    <div class="tl-t">${hm(b.start + b.dur)}</div>
+  </article>`;
+}
 function taskForm(t = {}, preset = {}){
   const isNew = !t.id;
   const v = Object.assign({title:'', cat:'faculdade', due:'', energy:'media', est:30, notes:'', icon:'', photo:'', project:null, milestone:null, goal:'', subject:null, exam:false}, t);
   const recDays = v.rec && v.rec.days && v.rec.days.length ? v.rec.days : [parseKey(v.due || today()).getDay()];
   const ests = EST_CHOICES.includes(v.est) ? EST_CHOICES : [...EST_CHOICES, v.est].sort((a,b) => a - b);
-  return `<form data-form="saveTask" data-id="${t.id || ''}" data-plan="${preset.plan || ''}" data-slot="${preset.slot || ''}" data-inbox="${preset.inboxId || ''}">
-    <h2>${isNew ? 'Nova tarefa' : 'Editar tarefa'}</h2>
-    ${isNew ? `<div class="seg kind-seg"><label><input type="radio" name="kind" value="tarefa" checked><span>✅ Tarefa</span></label><label><input type="radio" name="kind" value="projeto"><span>🗂️ É um projeto</span></label></div>
+  const apB = v.appt && t.id ? S.blocks.find(b => b.taskId === t.id) : null;
+  return `<form data-form="saveTask" class="${v.appt ? 'is-appt' : ''}" data-appt="${v.appt ? '1' : ''}" data-id="${t.id || ''}" data-plan="${preset.plan || ''}" data-slot="${preset.slot || ''}" data-inbox="${preset.inboxId || ''}">
+    <h2>${isNew ? '<span class="not-appt">Nova tarefa</span><span class="ap-in">Novo compromisso</span>' : v.appt ? 'Editar compromisso' : 'Editar tarefa'}</h2>
+    ${isNew ? `<div class="seg kind-seg"><label><input type="radio" name="kind" value="tarefa" checked><span>✅<b class="ks-t">Tarefa</b></span></label><label><input type="radio" name="kind" value="projeto"><span>🗂️<b class="ks-t">É um projeto</b></span></label><label><input type="radio" name="kind" value="compromisso"><span>📅<b class="ks-t">Compromisso</b></span></label></div>
     <p class="hint only-proj" style="margin:0 0 6px">Vira um projeto com etapas. Organize abaixo 👇</p>` : ''}
-    <label class="fld" style="margin-top:12px"><span>O que precisa ser feito?</span>
+    <label class="fld" style="margin-top:12px"><span><span class="not-appt">O que precisa ser feito?</span><span class="ap-in">Qual é o compromisso?</span></span>
       <input name="title" required maxlength="140" value="${esc(v.title)}" placeholder="Ex.: Ler capítulo 3 de Macro" autocomplete="off" ${isNew ? 'autofocus' : ''}></label>
     ${isNew ? `<div class="only-proj">${datesField({start:today(), end:''})}</div>${stagesBuilder()}` : ''}
+    ${isNew || v.appt ? apptFields(v, apB, preset) : ''}
 
 
 
@@ -4533,8 +5373,8 @@ function taskForm(t = {}, preset = {}){
     <fieldset class="fld"><legend>Categoria</legend><div class="chips">
       ${Object.entries(CATS).map(([k,c]) => `<label class="chip cat-${k}"><input type="radio" name="cat" value="${k}" ${v.cat === k ? 'checked' : ''}><span>${c.icon} ${c.label}</span></label>`).join('')}
     </div></fieldset>
-    <div class="fld fac-only only-task">${S.subjects.some(s => s.status !== 'concluida' || s.id === v.subject) ? `<label class="fld" style="margin-bottom:12px"><span>🎓 Matéria</span><select name="subject"><option value="">Nenhuma</option>${S.subjects.filter(s => s.status !== 'concluida' || s.id === v.subject).map(s => `<option value="${s.id}" ${v.subject === s.id ? 'selected' : ''}>${sjIco(s)} ${esc(s.name)}</option>`).join('')}</select></label>` : ''}
-      <label class="chip"><input type="checkbox" name="exam" value="1" ${v.exam ? 'checked' : ''}><span>📝 É prova</span></label></div>
+    <div class="fld fac-only only-task">${S.subjects.some(s => s.status !== 'concluida' || s.id === v.subject) ? `<label class="fld"><span>🎓 Matéria</span><select name="subject"><option value="">Nenhuma</option>${S.subjects.filter(s => s.status !== 'concluida' || s.id === v.subject).map(s => `<option value="${s.id}" ${v.subject === s.id ? 'selected' : ''}>${sjIco(s)} ${esc(s.name)}</option>`).join('')}</select></label>` : ''}
+      <label class="ap-tg tg-exam"><input type="checkbox" name="exam" value="1" ${v.exam ? 'checked' : ''}><span class="ap-tg-t"><i class="ap-i">📝</i>É prova</span><span class="ap-sw" aria-hidden="true"></span></label></div>
     <div class="fld only-task"><span>⏳ Prazo</span>
       <div class="chips due-q">${[['0','Hoje'],['1','Amanhã'],['fri','Sexta'],['7','Em 1 semana'],['','Sem prazo']].map(([k,l]) => `<button type="button" class="chip" data-act="dueQuick" data-v="${k}">${l}</button>`).join('')}</div>
       <input type="date" name="due" value="${esc(v.due || '')}" aria-label="Prazo" style="margin-top:8px"></div>
@@ -4548,7 +5388,7 @@ function taskForm(t = {}, preset = {}){
       <details class="ico-more"><summary>Ou escolha um ícone</summary>${iconGrid(icoOf(v), '', null, 'Auto')}
       <p class="hint">"Auto" usa o ícone da categoria.</p></details>
     </fieldset>
-    <details class="more opts" ${isNew && !preset.openOpts ? '' : 'open'}><summary>⚙️ Mais opções<small class="only-task">repetir, observações, energia, tempo, projeto e meta</small><small class="only-proj">meta e descrição</small></summary>
+    <details class="more opts" ${isNew && !preset.openOpts ? '' : 'open'}><summary>⚙️ Mais opções<small class="only-task">repetir, observações, energia, tempo, projeto e meta</small><small class="only-proj">meta e descrição</small><small class="ap-in">meta e observações</small></summary>
     <fieldset class="fld only-task"><legend>Energia necessária</legend><div class="seg">
       ${Object.entries(ENERGY).map(([k,l]) => `<label><input type="radio" name="energy" value="${k}" ${v.energy === k ? 'checked' : ''}><span>${energyBars(k)} ${l}</span></label>`).join('')}
     </div></fieldset>
@@ -4568,13 +5408,13 @@ function taskForm(t = {}, preset = {}){
     <p class="hint">Ao concluir, a próxima aparece sozinha (com o mesmo horário na agenda, se tiver).</p></fieldset>
     <label class="fld"><span>Observações</span><textarea name="notes" rows="3">${esc(v.notes)}</textarea></label>
     </details>
-    <button class="btn primary block" type="submit">${isNew ? '<span class="only-task">Criar tarefa</span><span class="only-proj">Criar projeto 🗂️</span>' : 'Salvar'}</button>
+    <button class="btn primary block" type="submit">${isNew ? '<span class="only-task">Criar tarefa</span><span class="only-proj">Criar projeto 🗂️</span><span class="ap-in">Salvar compromisso 📅</span>' : 'Salvar'}</button>
   </form>`;
 }
 function pickerSheet(slot){
   const d = today();
   const fit = t => suggestSlot(t) === slot ? 0 : 1;
-  const list = S.tasks.filter(t => !t.done && t.plan !== d).sort((a,b) => fit(a) - fit(b) || urgency(a,b));
+  const list = S.tasks.filter(t => !t.done && !t.appt && t.plan !== d).sort((a,b) => fit(a) - fit(b) || urgency(a,b));
   return `<h2>${slot === 'sapo' ? '🐸 Escolher o sapo' : `Adicionar em ${SLOTS[slot].label}`}</h2>
     <p class="muted small">${slot === 'sapo' ? 'A mais difícil ou importante. Fazer cedo deixa o resto leve.' : slot === 'media' ? 'Tarefas de ~30 a 60 min.' : 'Coisas rápidas, até ~15 min.'}</p>
     ${list.length ? list.slice(0, 12).map(t => `<button class="pick cat-${t.cat}" data-act="planTask" data-id="${t.id}" data-slot="${slot}"><span class="dot"></span><span class="pick-t">${esc(t.title)}</span><small>${fmtMin(t.est)}${t.due ? ' · ' + dueLabel(t.due) : ''}</small></button>`).join('')
@@ -4623,6 +5463,14 @@ function placeAndClose(taskId, blockId, date, min){
 function blockSheet(id){
   const b = getBlock(id), t = b && getTask(b.taskId);
   if (!t){ closeSheet(); return ''; }
+  if (t.appt) return `<div class="cat-${t.cat}"><div class="tag-row"><span class="cat-pill">${CATS[t.cat].icon} ${CATS[t.cat].label}</span><span class="cat-pill tag-ap">📅 Compromisso</span></div>
+    <h2>${esc(t.title)}</h2><div class="meta">${fmtDate(b.date)} · ${hm(b.start)}–${hm(b.start + b.dur)}${b.ap ? ` · dia ${b.ap[0]} de ${b.ap[1]}` : ''}${apptWhere(t) ? ' · ' + apptWhere(t) : ''}</div>
+    ${t.appt.url && !t.done ? `<a class="btn ap-join" href="${esc(t.appt.url)}" target="_blank" rel="noopener noreferrer">💻 Entrar na reunião (Teams)</a>` : ''}
+    <div class="actions">
+      <button class="btn primary" data-act="toggleDone" data-id="${t.id}">${t.done ? '↺ Reabrir compromisso' : '✓ Marcar como feito'}</button>
+      <button class="btn" data-act="editTask" data-id="${t.id}">✏️ Editar compromisso</button>
+    </div>
+    <details class="more"><summary>ver mais</summary><div class="more-grid"><button class="btn small danger" data-act="deleteTask" data-id="${t.id}">Excluir compromisso</button></div></details></div>`;
   const late = isLate(b);
   return `<div class="cat-${t.cat}"><span class="cat-pill">${CATS[t.cat].icon} ${CATS[t.cat].label}</span>
     <h2>${esc(t.title)}</h2><div class="meta">${fmtDate(b.date)} · ${hm(b.start)}–${hm(b.start + b.dur)}${late ? ' · <span class="late-txt">atrasado</span>' : ''}</div>
@@ -4692,7 +5540,7 @@ function settingsSheet(){
       </div>
       <label class="fld" style="margin-top:10px"><span>Ou cole um backup aqui</span><textarea id="pasteJson" rows="2" placeholder='{"tasks":[...]}'></textarea></label>
       <button class="btn small block" data-act="pasteImport">Importar texto colado</button>
-      <p class="muted small">Seus dados ficam só neste aparelho. Faça backup de vez em quando.</p>
+      <p class="muted small">Seus dados ficam só neste aparelho. Faça backup de vez em quando. "Apagar tudo" apaga tarefas, fotos e registros e mantém só o tema e os ajustes.</p>
     </details>`;
 }
 
@@ -4718,14 +5566,6 @@ const A = {
   openSubject: (d, el) => { if (!getSubj(d.id)) return; const src = pickSrc(el, '.sj-card,.hist-row,.tt2-s,.tt2-x,.cls-card,.cblock'); closeSheet(); ui.backY = window.scrollY; navTo(() => { ui.view = 'faculdade'; ui.subjId = d.id; window.scrollTo({top:0, behavior:'instant'}); render(); }, {kind:'morph', from:src, to:'.sj-hero'}); },
   subjBack: () => { const id = ui.subjId, s = getSubj(id); navTo(() => { if (s && s.status === 'concluida') ui.facTab = 'historico'; ui.subjId = null; render(); window.scrollTo({top:ui.backY || 0, behavior:'instant'}); }, {kind:'morph', from:$('.sj-hero'), to:() => document.querySelector(`.sj-card:has([data-id="${id}"]), .hist-row[data-id="${id}"], .tt2-s[data-id="${id}"]`)}); },
   newSubject: () => openSheet(() => subjectForm()),
-  cellAdd: d => openSheet(() => cellSheet(Number(d.dow), d.p)),
-  cellPick: d => {
-    const s = getSubj(d.id), p = PERIODS.find(x => x[0] === d.p); if (!s || !p) return;
-    s.slots = s.slots || [];
-    if (!s.slots.some(sl => sl.dow === Number(d.dow) && sl.start === p[0])) s.slots.push({id:uid(), dow:Number(d.dow), start:p[0], end:p[1]});
-    save(); closeSheet(); render(); vibrate(10); toast(`${s.short || s.name} · ${DOWC[Number(d.dow)]} ${p[0]}–${p[1]} ✓`);
-  },
-  newSubjectAt: d => { const p = PERIODS.find(x => x[0] === d.p) || PERIODS[0]; openSheet(() => subjectForm({slots:[{dow:Number(d.dow), start:p[0], end:p[1]}]})); },
   editSubject: d => openSheet(() => subjectForm(getSubj(d.id))),
   addSlot: (d, el) => { const l = el.closest('form').querySelector('.sl-list'); if (l.children.length < 10) l.insertAdjacentHTML('beforeend', slotRow()); },
   rmSlot: (d, el) => el.closest('.sl-row').remove(),
@@ -4802,7 +5642,6 @@ const A = {
     f.querySelectorAll('.due-q .chip').forEach(c => c.classList.toggle('on', c === el)); vibrate(6);
   },
   cronoF: d => { S.settings.cronoF = d.f; save(); render(); },
-  agFilter: d => { S.settings.agFilters = d.f === 'all' ? [] : [d.f]; save(); render(); },
   agOptions: () => openSheet(agOptionsSheet),
   agModeOpt: d => { ui.agMode = d.mode; ui.pendingPlace = null; ui.scrollToNow = true; refreshSheet(); render(); },
   agToggleF: d => { const a = agFs(), i = a.indexOf(d.f); if (i >= 0) a.splice(i, 1); else a.push(d.f); save(); refreshSheet(); render(); },
@@ -4843,12 +5682,6 @@ const A = {
       S.tasks.forEach(t => { if (t.project === d.id){ t.project = null; t.milestone = null; } });
     });
   },
-  toggleMilestone: (d, el) => {
-    const p = getProj(d.id), m = p && p.milestones.find(x => x.id === d.ms); if (!m) return;
-    m.done = !m.done;
-    if (m.done){ celebrate(el, true); if (!m.xpd){ m.xpd = true; addXP(15, el); } toast(`🏁 Marco concluído: ${m.title}`); }
-    save(); render();
-  },
   removeMilestone: (d, el) => {
     if (!confirmTap(el)) return;
     closeSheet(); withUndo('Etapa removida', () => {
@@ -4869,6 +5702,11 @@ const A = {
   // ---- Tarefas ----
   newTask: d => openSheet(() => taskForm(d.proj && getProj(d.proj) ? {project:d.proj, milestone:d.ms || null, cat:projColor(getProj(d.proj))} : d.goal ? {goal:d.goal} : d.subj ? {subject:d.subj, cat:'faculdade', exam:d.exam === '1'} : {}, {plan:d.plan, slot:d.slot})),
   editTask: d => openSheet(() => taskForm(getTask(d.id))),
+  saveStep: d => {
+    const el = document.querySelector(`.step-ed[data-step="${d.step}"]`);
+    if (el){ saveStepEl(el); el.blur(); }
+    toast('Passo salvo ✓');
+  },
   openTask: d => openSheet(() => taskSheet(d.id)),
   toggleDone: (d, el) => {
     const t = getTask(d.id); if (!t) return;
@@ -4903,6 +5741,9 @@ const A = {
       unregisterCompletion(t.doneAt); t.done = false; t.doneAt = null;
       S.game.stats.done = Math.max(0, S.game.stats.done - 1);
       addXP(-(t.xpGiven || 0)); yearAdd(t.exam ? 'prova' : 'tarefa', -(t.xpGiven || 0)); t.xpGiven = 0;
+      { const pj = projOf(t), stg = msOf(t);
+        if (stg && stg.xpd && !stageDone(pj, stg)){ stg.xpd = false; stg.done = false; addXP(-25); yearAdd('etapa', -25); }
+        if (pj && pj.xpd && !pj.archived && !pj.milestones.every(m => stageDone(pj, m))){ pj.xpd = false; pj.doneAt = ''; addXP(-100); yearAdd('projeto', -100); } }
       if (t.spawnedId) unspawn(t);
       save();
       if (ui.sheet) refreshSheet(); render(); toast('Tarefa reaberta');
@@ -4920,7 +5761,7 @@ const A = {
   },
   removeStep: d => { const t = getTask(d.id); t.steps = t.steps.filter(x => x.id !== d.step); save(); refreshSheet(); render(); },
   toggleToday: d => {
-    const t = getTask(d.id), td = today();
+    const t = getTask(d.id), td = today(); if (!t || t.appt) return;
     if (t.plan === td){ t.plan = null; t.slot = null; toast('Saiu de Hoje. Está na lista.'); }
     else {
       const slot = bestFreeSlot(t);
@@ -4972,6 +5813,8 @@ const A = {
 
   // ---- Captura / caixa de entrada ----
   capture: () => openSheet(captureSheet),
+  visionOpen: d => openSheet(() => visionSheet(d.id)),
+  visionDel: d => { closeSheet(); withUndo('Foto removida do mural', () => { S.vision = (S.vision || []).filter(x => x.id !== d.id); }); },
   inboxToTask: d => { const i = S.inbox.find(x => x.id === d.id); openSheet(() => taskForm({title:i.text}, {inboxId:i.id})); },
   inboxDelete: d => withUndo('Ideia apagada', () => { S.inbox = S.inbox.filter(x => x.id !== d.id); }),
 
@@ -5015,15 +5858,13 @@ const A = {
   changeFocus: () => { releaseWake(); S.focus = null; save(); render(); },
 
   // ---- Agenda ----
-  agMode: d => { ui.agMode = d.mode; ui.pendingPlace = null; ui.scrollToNow = true; render(); },
   agShift: d => { ui.agDate = addDays(ui.agDate, Number(d.d)); render(); },
-  agToday: () => { ui.agDate = today(); ui.scrollToNow = true; render(); },
+  agToday: () => { ui.agDate = today(); ui.scrollToNow = true; if (ui.agMode === 'mes'){ ui.mAnchorAg = month1(today()); ui.mTop_agenda = null; } render(); },
   gotoDay: d => { ui.agDate = d.date; render(); },
-  agShiftMonth: d => { const x = parseKey(ui.agDate); ui.agDate = dkey(new Date(x.getFullYear(), x.getMonth() + Number(d.d), 1)); render(); },
+  agShiftMonth: d => { if (ui.agMode === 'mes' && monthJump('agenda', Number(d.d))) return; const x = parseKey(ui.agDate); ui.agDate = dkey(new Date(x.getFullYear(), x.getMonth() + Number(d.d), 1)); render(); },
   monthDay: d => {
     if (ui.agDate === d.date){ ui.agMode = 'lista'; window.scrollTo(0, 0); }   // 2º toque no mesmo dia abre o dia
     ui.agDate = d.date; render();
-    if (ui.agMode === 'mes'){ const pnl = $('.mpanel'); if (pnl && pnl.getBoundingClientRect().top > innerHeight - 120) pnl.scrollIntoView({behavior:'smooth', block:'end'}); }
   },
   monthOpen: d => { ui.agDate = d.date; ui.agMode = 'lista'; window.scrollTo(0, 0); render(); },
   // Agendar por toque: folha com sugestões de horário livre
@@ -5068,7 +5909,7 @@ const A = {
     toast(bumped ? `Dia fechado 🌙 (${bumped} foram pra lista: amanhã já estava cheio)` : 'Dia fechado. Bom descanso 🌙', 4000);
   },
   stats: () => { ui.view = 'voce'; ui.voceTab = 'conquistas'; window.scrollTo(0, 0); render(); },
-  voceTab: d => { ui.voceTab = d.tab; render(); },
+  voceTab: d => { ui.voceTab = d.tab; ui.cyEdit = false; render(); },
   claimChest: () => {
     const g = S.game, td = today();
     if (g.chest.claimed[td] || !chestReady()) return;
@@ -5084,18 +5925,25 @@ const A = {
   cyStart: () => { if (addPeriodStart(today())){ save(); render(); vibrate(10); toast('Registrado 🩸 Cuide-se hoje.'); } },
   cyEnd: () => { const p = S.cycle.periods.find(x => !x.end && x.start <= today()); if (p){ p.end = today(); save(); render(); toast('Fim registrado ✓'); } },
   cyLog: d => {
-    const td = today(), L = S.cycle.logs[td] = S.cycle.logs[td] || {};
+    const k = d.date || today(), L = S.cycle.logs[k] = S.cycle.logs[k] || {};
     if (d.k === 'sym'){ L.sym = L.sym || []; L.sym = L.sym.includes(d.v) ? L.sym.filter(x => x !== d.v) : [...L.sym, d.v]; }
     else L[d.k] = L[d.k] === d.v ? null : d.v;
-    save(); render(); vibrate(6);
+    if (!L.flow && !L.energy && !(L.sym || []).length) delete S.cycle.logs[k];
+    save(); render(); if (ui.sheet) refreshSheet(); vibrate(6);
   },
-  cyMonth: d => { const x = parseKey(ui.cyMonth); ui.cyMonth = dkey(new Date(x.getFullYear(), x.getMonth() + Number(d.d), 1)); render(); },
-  cycleDay: d => openSheet(() => cycleDaySheet(d.date)),
-  cySetStart: d => { if (addPeriodStart(d.date)){ const p = S.cycle.periods.find(x => x.start === d.date); if (d.date < addDays(today(), -9)) p.end = null; save(); closeSheet(); render(); toast('Início registrado ✓'); } },
-  cySetEnd: d => { const p = S.cycle.periods.filter(x => x.start <= d.date).sort((a,b) => a.start < b.start ? -1 : 1).pop(); if (p){ p.end = d.date; save(); closeSheet(); render(); toast('Fim registrado ✓'); } },
-  cyRemove: d => { closeSheet(); withUndo('Registro removido', () => { S.cycle.periods = S.cycle.periods.filter(p => p.start !== d.start); }); },
+  cyPick: d => { ui.cySel = d.date; render(); },
+  cyToday: () => { ui.cySel = today(); ui.mAnchorCy = month1(today()); ui.mTop_ciclo = null; render(); },
+  cyJump: d => { monthJump('ciclo', Number(d.d)); },
+  cyEdit: () => { ui.cyEdit = !ui.cyEdit; render(); if (!ui.cyEdit) toast('Menstruação atualizada ✓'); },
+  cyToggleDay: d => {
+    if (d.date > today()) return;
+    const s = periodDaySet(); s.has(d.date) ? s.delete(d.date) : s.add(d.date);
+    setPeriodDays(s); ui.cySel = d.date; save(); render(); vibrate(8);
+  },
+  cyLogOpen: d => { ui.cyLogDate = d.date || today(); openSheet(() => cyLogSheet(ui.cyLogDate)); },
+  cyLogDay: d => { if (d.date > today()) return; ui.cyLogDate = d.date; ui.cySel = d.date; refreshSheet(); render(); },
+  cySetStart: d => { if (addPeriodStart(d.date)){ const p = S.cycle.periods.find(x => x.start === d.date); if (d.date < addDays(today(), -9)) p.end = null; ui.cySel = d.date; save(); if (ui.sheet) closeSheet(); render(); toast('Início registrado ✓'); } },
   cyLen: d => { const c = S.cycle; c[d.k] = d.k === 'cycleLen' ? clamp(c[d.k] + Number(d.d), 18, 45) : clamp(c[d.k] + Number(d.d), 2, 10); save(); render(); },
-  cyShow: d => { S.cycle.show = d.v === '1'; save(); render(); },
   cyWipe: (d, el) => { if (!confirmTap(el)) return; withUndo('Dados do ciclo apagados', () => { S.cycle.periods = []; S.cycle.logs = {}; }); },
 
   // ---- Ajustes ----
@@ -5118,10 +5966,18 @@ const A = {
     refreshSheet();
   },
   install: async () => { if (deferredInstall){ deferredInstall.prompt(); deferredInstall = null; refreshSheet(); } },
-  exportData: () => {
+  exportData: async () => {
+    const name = `foco-backup-${today()}.json`, text = JSON.stringify(S, null, 2);
     try {
-      const blob = new Blob([JSON.stringify(S, null, 2)], {type:'application/json'});
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `foco-backup-${today()}.json`;
+      const file = new File([text], name, {type:'application/json'});
+      if (navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:'Backup do Foco'});
+        toast('Backup pronto ✓ Guarde em "Salvar em Arquivos".'); return;
+      }
+    } catch(e){ if (e && e.name === 'AbortError') return; }
+    try {
+      const blob = new Blob([text], {type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
       toast('Backup baixado ✓');
     } catch(e){ toast('Não deu para baixar. Use "Copiar JSON".'); }
@@ -5133,7 +5989,7 @@ const A = {
   pasteImport: () => importJSON(($('#pasteJson') || {}).value || ''),
   wipe: (d, el) => {
     if (!confirmTap(el)) return;
-    closeSheet(); withUndo('Tudo apagado', () => { const keep = S.settings; S = DEFAULT_STATE(); S.settings = keep; });
+    closeSheet(); withUndo('Tudo apagado', () => { const keep = Object.assign({}, S.settings); delete keep.avatar; S = DEFAULT_STATE(); S.settings = Object.assign(S.settings, keep); });
   },
 };
 
@@ -5147,13 +6003,6 @@ function confirmTap(el){
 
 /* Formulários */
 const F = {
-  addCrono: form => {
-    const fd = new FormData(form), title = String(fd.get('title') || '').trim(); if (!title) return;
-    const f = S.settings.cronoF || 'all', subject = getSubj(f) ? f : null, exam = f === 'exam';
-    S.tasks.push({id:uid(), title, cat:'faculdade', energy:exam ? 'alta' : 'media', est:exam ? 120 : 30, due:fd.get('due') || '', notes:'', steps:[], done:false, doneAt:null,
-      plan:null, slot:null, pomos:0, createdAt:Date.now(), subject, exam});
-    save(); render(); vibrate(8); toast(exam ? '📝 Prova no cronograma' : '📅 Adicionado ao cronograma');
-  },
   saveYearGoal: form => {
     const v = clamp(Math.round(Number(new FormData(form).get('goal')) || 8000), 500, 100000);
     S.settings.yearGoal = v; save(); closeSheet(); render(); toast(`🏆 Meta do ano: ${fmtN(v)} pontos`);
@@ -5161,7 +6010,11 @@ const F = {
   saveAbs: form => {
     const s = getSubj(form.dataset.id); if (!s) return;
     const list = absList(s), date = new FormData(form).get('date') || '';
-    if (form.dataset.abs){ const a = list.find(x => x.id === form.dataset.abs); if (a) a.date = date; save(); closeSheet(); render(); toast('Data da falta salva ✓'); return; }
+    if (date && date > today()){ toast('A falta não pode ser numa data futura.'); return; }
+    if (form.dataset.abs){
+      if (date && list.some(x => x.id !== form.dataset.abs && x.date === date)){ toast('Já tem uma falta nesse dia.'); return; }
+      const a = list.find(x => x.id === form.dataset.abs); if (a) a.date = date; save(); closeSheet(); render(); toast('Data da falta salva ✓'); return;
+    }
     if (list.length >= (s.maxAbs || 6)){ toast('Limite de faltas atingido.'); return; }
     if (date && list.some(x => x.date === date)){ toast('Já tem uma falta nesse dia.'); return; }
     list.push({id:uid(), date}); save(); closeSheet(); render(); vibrate(10);
@@ -5262,6 +6115,42 @@ const F = {
     if (form.querySelector('[name=goal]')) data.goal = getGoal(fd.get('goal')) ? fd.get('goal') : '';
     if (form.querySelector('[name=subject]')) data.subject = data.cat === 'faculdade' && getSubj(fd.get('subject')) ? fd.get('subject') : null;
     data.exam = data.cat === 'faculdade' && fd.get('exam') === '1';
+    if (fd.get('kind') === 'compromisso' || form.dataset.appt === '1'){
+      const multi = fd.get('apMulti') === '1', date = fd.get('apDate') || '', date2 = multi ? fd.get('apDate2') || '' : '';
+      const st = fd.get('apStart') || '', en = fd.get('apEnd') || '', DS = S.settings.dayStart * 60, DE = S.settings.dayEnd * 60;
+      if (!date){ toast(multi ? 'Coloque a data de início' : 'Coloque a data do compromisso'); return; }
+      if (multi && !date2){ toast('Coloque a data final'); return; }
+      if (multi && date2 <= date){ toast('A data final precisa ser depois da data de início.'); return; }
+      if (!multi && !st){ toast('Coloque o horário de começo'); return; }
+      const a = st ? toMinHM(st) : DS, z = en ? toMinHM(en) : multi ? DE : a + 60;
+      if (!multi && z <= a){ toast('O horário de término vem antes do começo.'); return; }
+      const online = fd.get('apOnline') === '1', url = String(fd.get('apUrl') || '').trim();
+      const lk = String(fd.get('apLink') || '').split(':');
+      data.appt = {place:String(fd.get('apPlace') || '').trim(), online, url:online && url ? (/^https?:\/\//i.test(url) ? url : 'https://' + url) : '',
+        task:lk[0] === 't' && getTask(lk[1]) ? lk[1] : null, date, endDate:date2, start:st, end:en};
+      data.project = lk[0] === 'p' && getProj(lk[1]) ? lk[1] : null; data.milestone = null;
+      Object.assign(data, {est:multi ? 60 : z - a, rec:null, due:'', exam:false, subject:null});
+      const eid = form.dataset.id;
+      let t = eid && getTask(eid);
+      if (t) Object.assign(t, data);
+      else { t = Object.assign({id:uid(), steps:[], done:false, doneAt:null, plan:null, slot:null, pomos:0, createdAt:Date.now()}, data); S.tasks.push(t); }
+      S.blocks = S.blocks.filter(x => x.taskId !== t.id);
+      if (multi){
+        const n = daysBetween(date, date2) + 1;
+        for (let i = 0; i < n; i++){
+          const k = addDays(date, i), s0 = i === 0 ? a : DS; let e0 = i === n - 1 ? z : DE;
+          if (e0 <= s0) e0 = Math.min(s0 + 60, 24 * 60 - 1);
+          const blk = {id:uid(), taskId:t.id, date:k, start:s0, dur:e0 - s0, fixed:true, ap:[i + 1, n]};
+          S.blocks.push(blk); resolveBuffers(k, blk.id);
+        }
+      } else {
+        const blk = {id:uid(), taskId:t.id, date, start:a, dur:z - a, fixed:true};
+        S.blocks.push(blk); resolveBuffers(date, blk.id);
+      }
+      if (form.dataset.inbox) S.inbox = S.inbox.filter(i => i.id !== form.dataset.inbox);
+      save(); if (eid) openSheet(() => taskSheet(t.id)); else closeSheet(); render(); vibrate(10);
+      toast(multi ? `Compromisso na agenda · ${fmtDate(date)} a ${fmtDate(date2)} ✓` : `Compromisso na agenda · ${fmtDate(date)} às ${hm(a)} ✓`, 3000); return;
+    }
     if (fd.get('kind') === 'projeto'){
       const st = fd.get('start') || '', en = fd.get('end') || '';
       if (st && en && en < st){ toast('O prazo final vem antes do início.'); return; }
@@ -5354,10 +6243,17 @@ function resolveBuffers(date, priorityId){
   const buf = S.settings.buffer;
   const list = S.blocks.filter(b => b.date === date)
     .sort((a,b) => (a.start - b.start) || (a.id === priorityId ? -1 : b.id === priorityId ? 1 : 0));
-  for (let i = 1; i < list.length; i++){
-    const prev = list[i-1], cur = list[i], min = prev.start + prev.dur + buf;
-    if (cur.start < min) cur.start = min;
-  }
+  // compromissos (fixos) não se mexem; cada tarefa vai para o primeiro espaço livre a partir do horário dela
+  const placed = list.filter(b => b.fixed);
+  list.filter(b => !b.fixed).forEach(b => {
+    let s0 = b.start, moved = true, guard = 0;
+    while (moved && guard++ < 200){
+      moved = false;
+      for (const p of placed){ if (s0 < p.start + p.dur + buf && s0 + b.dur + buf > p.start){ s0 = p.start + p.dur + buf; moved = true; } }
+    }
+    b.start = s0; placed.push(b);
+  });
+  list.sort((a, b) => (a.start + a.dur) - (b.start + b.dur));
   const last = list[list.length - 1];
   if (last && last.start + last.dur > S.settings.dayEnd*60) toast('Passou do fim do dia — talvez seja coisa demais para hoje.', 3500);
 }
@@ -5370,6 +6266,7 @@ document.addEventListener('pointerdown', e => {
   const el = e.target.closest('[data-drag-task],[data-block]'); if (!el) return;
   const isBlock = !!el.dataset.block, id = isBlock ? el.dataset.block : el.dataset.dragTask;
   const b = isBlock ? getBlock(id) : null, t = getTask(isBlock ? b.taskId : id); if (!t) return;
+  if (b && b.ap) return;   // compromisso de vários dias: muda pelo "Editar compromisso"
   const grab = isBlock ? (e.clientY - el.getBoundingClientRect().top) / PX : 0;
   drag.p = {el, isBlock, id, dur:isBlock ? b.dur : blockDur(t), grab, label:t.title, cat:t.cat, x:e.clientX, y:e.clientY, type:e.pointerType};
   clearTimeout(drag.timer);
@@ -5418,7 +6315,9 @@ function endDrag(cancelled){
   const p = drag.p; drag.active = false; $('#dragGhost').hidden = true;
   if (!cancelled && p && drag.min != null){
     const date = $('#grid').dataset.date;
-    if (p.isBlock){ const b = getBlock(p.id); b.date = date; settle(b, drag.min); toast(`Movido para ${hm(b.start)} ✓`); }
+    if (p.isBlock){ const b = getBlock(p.id); b.date = date; settle(b, drag.min);
+      const bt = getTask(b.taskId); if (bt && bt.appt && !b.ap){ bt.appt.date = b.date; bt.appt.start = hm(b.start); bt.appt.end = hm(b.start + b.dur); save(); }
+      toast(`Movido para ${hm(b.start)} ✓`); }
     else { placeTask(p.id, date, drag.min); ui.pendingPlace = null; }
     vibrate(10);
   }
@@ -5489,22 +6388,23 @@ async function notify(title, body, quiet){
   } catch(e){}
 }
 function checkReminders(){
-  const d = today(), n = nowMin();
+  const d = today(), n = nowMin(); let changed = false;
   for (const b of S.blocks){
     if (b.date !== d) continue;
     const t = getTask(b.taskId); if (!t || t.done) continue;
+    if (b.ap && b.ap[0] > 1) continue;
     const diff = b.start - n;
     [[15, 5], [5, 0]].forEach(([lead, floor]) => {
       const key = `${d}|${b.id}|${b.start}|${lead}`;
       if (diff <= lead && diff > floor && !S.notified[key]){
-        S.notified[key] = 1;
+        S.notified[key] = 1; changed = true;
         notify(lead === 15 ? 'Em 15 min' : 'Em 5 min', `${t.title} começa às ${hm(b.start)}. ${lead === 5 ? 'Feche o que está fazendo, com calma.' : 'Vá terminando a tarefa atual.'}`);
       }
     });
   }
   // limpa registros de dias antigos
-  Object.keys(S.notified).forEach(k => { if (!k.startsWith(d)) delete S.notified[k]; });
-  save();
+  Object.keys(S.notified).forEach(k => { if (!k.startsWith(d)){ delete S.notified[k]; changed = true; } });
+  if (changed) save();
 }
 
 /* =========================================================
@@ -5757,6 +6657,9 @@ function makeIcon(size){
 let deferredInstall = null;
 function setupPWA(){
   try {
+    // no site (GitHub), usa os arquivos do ícone da pasta: icone-180/192/512.png + manifest.json
+    if ($('#manifestLink').getAttribute('href') && location.protocol.startsWith('http')) ICON_URL = 'icone-192.png';
+    else {
     ICON_URL = makeIcon(192);
     const big = makeIcon(512);
     $('#appleIcon').href = makeIcon(180); $('#favIcon').href = ICON_URL;
@@ -5767,6 +6670,7 @@ function setupPWA(){
       icons:[{src:ICON_URL, sizes:'192x192', type:'image/png'}, {src:big, sizes:'512x512', type:'image/png', purpose:'any maskable'}],
     };
     $('#manifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'}));
+    }
   } catch(e){}
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
   /* Opcional: se você hospedar um arquivo "sw.js" na mesma pasta, ele será usado
@@ -5829,6 +6733,24 @@ document.addEventListener('change', e => {
       .catch(() => toast('Não consegui abrir essa foto. Tente outra.'));
     el.value = '';
   }
+  if (el.matches('[data-agcy]')){ S.settings.agCy = el.checked; save(); render(); vibrate(6); }
+  if (el.matches('[data-cyshow]')){ S.cycle.show = el.checked; save(); render(); vibrate(6); }
+  if (el.matches('[data-vision]') && el.files[0]){
+    const rep = el.dataset.vision;
+    readPhoto(el.files[0], 1000, 0.78).then(src => {
+      if (!Array.isArray(S.vision)) S.vision = [];
+      const old = rep ? S.vision.find(x => x.id === rep) : null, prev = old ? old.src : null, item = old || {id:uid(), src};
+      if (old) old.src = src; else S.vision.push(item);
+      render(); if (old) refreshSheet(); vibrate(10);
+      save().then(ok => {
+        if (ok){ toast(old ? 'Foto trocada ✓' : 'Foto no mural ✓'); return; }
+        if (old) old.src = prev; else S.vision = S.vision.filter(x => x !== item);
+        render(); if (ui.sheet) refreshSheet();
+        toast('O armazenamento do celular está cheio. Remova uma foto e tente de novo.');
+      });
+    }).catch(() => toast('Não consegui abrir essa foto. Tente outra.'));
+    el.value = '';
+  }
   if (el.matches('[data-photo]') && el.files[0]){
     const form = el.closest('form');
     readPhoto(el.files[0]).then(url => { form.elements.photo.value = url; picPreview(form); vibrate(10); })
@@ -5877,6 +6799,7 @@ if (!S.flags.xpInit){
 if (S.focus && S.focus.running) ui.view = 'foco';
 save();
 render();
+bootStore();
 setInterval(tickFocus, 500);
 setInterval(onTick, 30000);
 </script>
